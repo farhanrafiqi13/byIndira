@@ -497,11 +497,11 @@
     el.innerHTML = (rows || []).map(function(r) {
       return (
         '<div class="flex items-center justify-between gap-2">' +
-          '<div class="flex items-center gap-2 min-w-0">' +
-            '<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:' + r.color + ';"></span>' +
-            '<span class="text-[#5E5852] truncate">' + escapeHtml(r.label) + '</span>' +
+          '<div class="flex items-center gap-1.5 min-w-0">' +
+            '<span class="w-2 h-2 rounded-full shrink-0" style="background-color:' + r.color + ';"></span>' +
+            '<span class="text-[#5E5852] whitespace-nowrap">' + escapeHtml(r.label) + '</span>' +
           '</div>' +
-          '<span class="font-semibold text-[#2C2A29] font-tabular shrink-0">' + escapeHtml(r.valueText) + '</span>' +
+          '<span class="font-semibold text-[#2C2A29] font-tabular whitespace-nowrap shrink-0">' + escapeHtml(r.valueText) + '</span>' +
         '</div>'
       );
     }).join('');
@@ -512,8 +512,12 @@
     const wDateIso = meta.weddingDate || '2027-06-27';
     const wDateFormatted = formatTanggalIndo(wDateIso);
     const venueStr = meta.venue || 'Venue Intimate';
-    const cppShort = String(meta.cpp || 'Farhan').split(' ')[0];
-    const cpwShort = String(meta.cpw || 'Indira').split(' ')[0];
+    function toEditorialCase(word) {
+      const w = String(word || '').trim();
+      return w ? (w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()) : '';
+    }
+    const cppShort = toEditorialCase(String(meta.cpp || 'Farhan').split(' ')[0]);
+    const cpwShort = toEditorialCase(String(meta.cpw || 'Indira').split(' ')[0]);
 
     const sbCouple = document.getElementById('sidebarCoupleTitle');
     if (sbCouple) sbCouple.innerHTML = escapeHtml(cppShort) + ' <span class="not-italic text-[#3F5940]">&amp;</span> ' + escapeHtml(cpwShort);
@@ -586,7 +590,7 @@
       if (ctxCat) {
         if (donutCategoryChart) { try { donutCategoryChart.destroy(); } catch(e) {} donutCategoryChart = null; }
         const catData = finPillars.map(function(p) { return Math.max(1, Number(p.pagu || 0)); });
-        const catLabels = ['Akad & Resepsi', 'Pre-Wedding', 'Seserahan', 'Mahar', 'Admin KUA'];
+        const catLabels = ['Akad & Resepsi', 'Pre-Wed', 'Seserahan', 'Mahar', 'KUA'];
         if (catCenterTop) catCenterTop.textContent = isCommittee ? 'Serapan' : 'Estimasi';
         if (catCenterVal) catCenterVal.textContent = isCommittee ? serapanDisplay : ('Rp ' + Math.round(m.totalPagu / 1000000) + ' jt');
 
@@ -681,7 +685,7 @@
         renderDonutLegendList('donutRsvpLegend', [
           { color: '#4F6B4E', label: 'Hadir', valueText: paxHadir + ' Pax' },
           { color: '#C89B4B', label: 'Menunggu', valueText: paxMenunggu + ' Pax' },
-          { color: '#C2766E', label: 'Berhalangan', valueText: paxBerhalangan + ' Pax' }
+          { color: '#C2766E', label: 'Absen', valueText: paxBerhalangan + ' Pax' }
         ]);
       }
 

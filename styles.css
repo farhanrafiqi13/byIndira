@@ -23,11 +23,48 @@ main {
   pointer-events: auto !important;
 }
 
+/* Non-important .hidden fallback so Tailwind lg:flex / sm:inline always win at responsive breakpoints */
 .hidden {
+  display: none;
+}
+
+/* Modal Backdrops & Overlays Default Protection (never override utility .hidden with !important on layout elements) */
+#quickEditModal.hidden,
+#editQuotaModal.hidden,
+#coupleNameModal.hidden,
+#roleModal.hidden,
+.modal-backdrop.hidden,
+.modal-overlay.hidden,
+[id$="Modal"].hidden {
   display: none !important;
   pointer-events: none !important;
   visibility: hidden !important;
   opacity: 0 !important;
+}
+
+@media (min-width: 1024px) {
+  #desktopSidebar {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  #desktopTopHeader {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  #mobileHeader,
+  #mobileCountdownStrip,
+  .floating-mobile-cta {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  #desktopSidebar,
+  #desktopTopHeader {
+    display: none !important;
+  }
 }
 
 #quickEditModal,

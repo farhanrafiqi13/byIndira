@@ -1,4 +1,4 @@
-const CACHE_NAME = 'v3.1-botanical';
+const CACHE_NAME = 'v3.2-sidebarfix';
 const ASSETS = [
   './',
   './index.html',
