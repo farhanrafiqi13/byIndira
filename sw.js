@@ -1,4 +1,4 @@
-const CACHE_NAME = 'v3.0-editorial';
+const CACHE_NAME = 'v3.1-botanical';
 const ASSETS = [
   './',
   './index.html',

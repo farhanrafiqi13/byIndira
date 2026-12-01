@@ -48,6 +48,9 @@
 
   let pillarChart = null;
   let shareChart = null;
+  let donutCategoryChart = null;
+  let donutRsvpChart = null;
+  let donutMaharGroupChart = null;
 
   function isItemUnused(item) {
     if (!item) return false;
@@ -421,43 +424,50 @@
   function applyRolePrivacyUI() {
     const isCommittee = state.role === 'committee';
     const badge = document.getElementById('roleBadge');
-    const finHero = document.getElementById('masterFinanceHero');
-    const privBanner = document.getElementById('committeePrivacyBanner');
-    const chartsSec = document.getElementById('masterChartsSection');
+    const badgeMob = document.getElementById('roleBadgeMobile');
+    const sidebarRoleTxt = document.getElementById('sidebarRoleBtnText');
+    const btnInlineUnlock = document.getElementById('btnInlineUnlockKpi');
+    const barLockNotice = document.getElementById('barChartLockNotice');
+    const barWrap = document.getElementById('barChartCanvasWrap');
     const btnMaharTab = document.getElementById('btnSubmodMahar');
     const editFinFields = document.getElementById('editFinancialFields');
     const vContract = document.getElementById('vendorTotalContractCard');
     const vRem = document.getElementById('vendorRemainingCard');
 
     if (isCommittee) {
-      badge.textContent = 'Mode Panitia';
-      badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#FBF5EB] text-[#8A5A19] border border-[#EBD9BC]';
-      finHero.classList.add('hidden');
-      privBanner.classList.remove('hidden');
-      chartsSec.classList.add('hidden');
-      btnMaharTab.classList.add('hidden');
-      editFinFields.classList.add('hidden');
-      vContract.classList.add('hidden');
-      vRem.classList.add('hidden');
+      if (badge) {
+        badge.textContent = 'Mode Panitia';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FAF2F0] text-[#7D5112] border border-[#EFE2DE]';
+      }
+      if (badgeMob) {
+        badgeMob.textContent = 'Panitia';
+        badgeMob.className = 'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#FAF2F0] text-[#7D5112] border border-[#EFE2DE] shrink-0';
+      }
+      if (sidebarRoleTxt) sidebarRoleTxt.textContent = 'Panitia';
+      if (btnInlineUnlock) btnInlineUnlock.classList.remove('hidden');
+      if (barLockNotice) barLockNotice.classList.remove('hidden');
+      if (barWrap) barWrap.classList.add('hidden');
+      if (btnMaharTab) btnMaharTab.classList.add('hidden');
+      if (editFinFields) editFinFields.classList.add('hidden');
+      if (vContract) vContract.classList.add('hidden');
+      if (vRem) vRem.classList.add('hidden');
     } else {
-      badge.textContent = 'Akses Mempelai';
-      badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#ECF3EF] text-[#244233] border border-[#C6DDD0]';
-      finHero.classList.remove('hidden');
-      privBanner.classList.add('hidden');
-      chartsSec.classList.remove('hidden');
-      btnMaharTab.classList.remove('hidden');
-      editFinFields.classList.remove('hidden');
-      vContract.classList.remove('hidden');
-      vRem.classList.remove('hidden');
-
-      const wPagu = document.getElementById('wrapperSectionPaguChart');
-      const wShare = document.getElementById('wrapperSectionShareChart');
-      const lblPagu = document.getElementById('labelToggleSectionPaguChart');
-      const lblShare = document.getElementById('labelToggleSectionShareChart');
-      if (wPagu) wPagu.classList.remove('hidden');
-      if (wShare) wShare.classList.remove('hidden');
-      if (lblPagu) lblPagu.textContent = 'Sembunyikan';
-      if (lblShare) lblShare.textContent = 'Sembunyikan';
+      if (badge) {
+        badge.textContent = 'Akses Mempelai';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#EEF3EE] text-[#2C432D] border border-[#C5D5C4]';
+      }
+      if (badgeMob) {
+        badgeMob.textContent = 'Mempelai';
+        badgeMob.className = 'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#EEF3EE] text-[#2C432D] border border-[#C5D5C4] shrink-0';
+      }
+      if (sidebarRoleTxt) sidebarRoleTxt.textContent = 'Mempelai';
+      if (btnInlineUnlock) btnInlineUnlock.classList.add('hidden');
+      if (barLockNotice) barLockNotice.classList.add('hidden');
+      if (barWrap) barWrap.classList.remove('hidden');
+      if (btnMaharTab) btnMaharTab.classList.remove('hidden');
+      if (editFinFields) editFinFields.classList.remove('hidden');
+      if (vContract) vContract.classList.remove('hidden');
+      if (vRem) vRem.classList.remove('hidden');
     }
   }
 
@@ -467,15 +477,34 @@
       const targetDate = parseSafeWeddingDate(metaDate).getTime();
       const today = new Date().getTime();
       const diffDays = Math.ceil((targetDate - today) / (1000 * 60 * 60 * 24));
+      const daysVal = diffDays > 0 ? diffDays : 0;
+
+      const dDays = document.getElementById('desktopCountdownDays');
+      if (dDays) dDays.textContent = String(daysVal);
+      const mDays = document.getElementById('mobileCountdownDays');
+      if (mDays) mDays.textContent = String(daysVal);
       const countdownElement = document.getElementById('countdownBadge') ||
-                               document.getElementById('countdown-text') ||
-                               document.getElementById('countdown-badge') ||
-                               document.querySelector('.countdown') ||
-                               document.querySelector('[data-countdown]');
+                               document.querySelector('.countdown');
       if (countdownElement) {
-        countdownElement.textContent = (diffDays > 0 ? diffDays : 0) + ' Hari Menuju Acara';
+        countdownElement.textContent = daysVal + ' Hari Menuju Acara';
       }
     } catch (eCd) {}
+  }
+
+  function renderDonutLegendList(elId, rows) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.innerHTML = (rows || []).map(function(r) {
+      return (
+        '<div class="flex items-center justify-between gap-2">' +
+          '<div class="flex items-center gap-2 min-w-0">' +
+            '<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:' + r.color + ';"></span>' +
+            '<span class="text-[#5E5852] truncate">' + escapeHtml(r.label) + '</span>' +
+          '</div>' +
+          '<span class="font-semibold text-[#2C2A29] font-tabular shrink-0">' + escapeHtml(r.valueText) + '</span>' +
+        '</div>'
+      );
+    }).join('');
   }
 
   function renderMasterDashboard() {
@@ -483,23 +512,22 @@
     const wDateIso = meta.weddingDate || '2027-06-27';
     const wDateFormatted = formatTanggalIndo(wDateIso);
     const venueStr = meta.venue || 'Venue Intimate';
-    const targetStr = meta.targetReady || 'April 2027';
+    const cppShort = String(meta.cpp || 'Farhan').split(' ')[0];
+    const cpwShort = String(meta.cpw || 'Indira').split(' ')[0];
 
-    const heroNames = document.getElementById('heroCoupleNames');
-    if (heroNames) {
-      heroNames.innerHTML = escapeHtml(meta.cpp || 'Farhan Rafiqi') + ' <span class="italic font-normal text-[#9A7B4F]">&amp;</span> ' + escapeHtml(meta.cpw || 'Indira Gusti');
-    }
+    const sbCouple = document.getElementById('sidebarCoupleTitle');
+    if (sbCouple) sbCouple.innerHTML = escapeHtml(cppShort) + ' <span class="not-italic text-[#3F5940]">&amp;</span> ' + escapeHtml(cpwShort);
     const titleHdr = document.getElementById('headerCoupleTitle');
-    if (titleHdr) titleHdr.textContent = (meta.cpp || 'FARHAN RAFIQI') + ' & ' + (meta.cpw || 'INDIRA GUSTI');
+    if (titleHdr) titleHdr.innerHTML = escapeHtml(cppShort) + ' <span class="not-italic text-[#3F5940]">&amp;</span> ' + escapeHtml(cpwShort);
 
+    const sbDate = document.getElementById('sidebarWeddingDateText');
+    if (sbDate) sbDate.textContent = wDateFormatted;
     const hdrDate = document.getElementById('headerWeddingDateText');
     if (hdrDate) hdrDate.textContent = wDateFormatted;
-    const heroDate = document.getElementById('heroWeddingDateText');
-    if (heroDate) heroDate.textContent = wDateFormatted;
-    const heroVenue = document.getElementById('heroVenueText');
-    if (heroVenue) heroVenue.textContent = venueStr;
-    const heroTarget = document.getElementById('heroTargetText');
-    if (heroTarget) heroTarget.textContent = targetStr;
+    const sbVenue = document.getElementById('sidebarVenueText');
+    if (sbVenue) sbVenue.textContent = venueStr;
+    const mobVenue = document.getElementById('mobileVenueText');
+    if (mobVenue) mobVenue.textContent = venueStr;
     const rdSubtitle = document.getElementById('rundownDateVenueSubtitle');
     if (rdSubtitle) rdSubtitle.textContent = wDateFormatted + ' • ' + venueStr;
 
@@ -509,62 +537,252 @@
 
     const m = computeMasterMetrics();
     const hasFormula = Boolean(state.data.masterFormulas);
+    const isCommittee = (state.role === 'committee');
 
     const totalPaguDisplay = (hasFormula && state.data.masterFormulas.totalPaguStr) ? state.data.masterFormulas.totalPaguStr : formatRp(m.totalPagu);
     const totalRealDisplay = (hasFormula && state.data.masterFormulas.totalRealStr) ? state.data.masterFormulas.totalRealStr : formatRp(m.totalReal);
     const totalSisaDisplay = (hasFormula && state.data.masterFormulas.totalSisaStr) ? state.data.masterFormulas.totalSisaStr : formatRp(m.sisa);
-    const pctSerapan = m.totalPagu > 0 ? ((m.totalReal / m.totalPagu) * 100).toFixed(1) : '0.0';
-    const serapanDisplay = (hasFormula && state.data.masterFormulas.serapanPctStr) ? state.data.masterFormulas.serapanPctStr : (pctSerapan + '%');
+    const numPctSerapan = m.totalPagu > 0 ? Math.min(100, Math.round((m.totalReal / m.totalPagu) * 1000) / 10) : 0;
+    const serapanDisplay = (hasFormula && state.data.masterFormulas.serapanPctStr) ? state.data.masterFormulas.serapanPctStr : (numPctSerapan.toFixed(1) + '%');
 
-    const budgetPctEl = document.getElementById('budgetProgressPercent');
-    if (budgetPctEl) {
-      budgetPctEl.textContent = serapanDisplay;
-    }
-    const budgetCircleEl = document.getElementById('budgetProgressCircle');
-    if (budgetCircleEl) {
-      const numPct = Math.min(100, Math.max(0, Number(pctSerapan)));
-      budgetCircleEl.setAttribute('stroke-dasharray', numPct + ', 100');
-    }
+    // KPI Cards
+    const elPagu = document.getElementById('kpiTotalPagu');
+    const elPaguSub = document.getElementById('kpiTotalPaguSub');
+    const elReal = document.getElementById('kpiTotalRealisasi');
+    const elSerapan = document.getElementById('kpiSerapanPct');
+    const elRealBar = document.getElementById('kpiRealisasiBar');
+    const elSisa = document.getElementById('kpiSisaAnggaran');
+    const elSisaSt = document.getElementById('kpiSisaStatus');
 
-    document.getElementById('kpiTotalPagu').textContent = state.role === 'committee' ? 'Privasi' : totalPaguDisplay;
-    document.getElementById('kpiTotalRealisasi').textContent = state.role === 'committee' ? 'Privasi' : totalRealDisplay;
-    document.getElementById('kpiSerapanPct').textContent = serapanDisplay;
-    document.getElementById('kpiSisaAnggaran').textContent = state.role === 'committee' ? 'Privasi' : totalSisaDisplay;
+    if (elPagu) elPagu.textContent = isCommittee ? 'Privasi Terkunci' : totalPaguDisplay;
+    if (elPaguSub) elPaguSub.textContent = isCommittee ? 'Khusus Akses Mempelai' : 'Target 5 Pilar Utama';
+    if (elReal) elReal.textContent = isCommittee ? 'Privasi Terkunci' : totalRealDisplay;
+    if (elSerapan) elSerapan.textContent = serapanDisplay;
+    if (elRealBar) elRealBar.style.width = Math.min(100, Math.max(4, numPctSerapan)) + '%';
+    if (elSisa) elSisa.textContent = isCommittee ? 'Privasi Terkunci' : totalSisaDisplay;
+    if (elSisaSt) elSisaSt.textContent = isCommittee ? 'Anggaran disembunyikan' : 'Komitmen Dana Tersedia';
 
-    const grid = document.getElementById('masterModuleCardsGrid');
-    grid.innerHTML = m.pillars.map(function(p) {
-      if (state.role === 'committee' && p.key === 'mahar') return '';
-      const rightMetric = p.isGuest
-        ? m.cppPax + ' CPP · ' + m.cpwPax + ' CPW'
-        : (state.role === 'couple' ? formatRp(p.real) : '');
+    const targetTotal = (meta && meta.targetPaxTotal) ? Number(meta.targetPaxTotal) : 500;
+    const totalRegPax = m.cppPax + m.cpwPax;
+    const hadirPct = totalRegPax > 0 ? Math.round((m.hadirPax / totalRegPax) * 100) : 0;
+    const regRatioPct = targetTotal > 0 ? Math.min(100, Math.round((totalRegPax / targetTotal) * 100)) : 0;
 
-      return (
-        '<button type="button" data-jump="' + p.key + '" class="jump-card-btn rounded-2xl p-5 text-left border border-[#EAE6DF] bg-[#FFFFFF] hover:bg-[#EFECE6]/50 transition flex flex-col justify-between group active:scale-[0.99]">' +
-          '<div class="w-full flex items-center justify-between gap-2">' +
-            '<span class="text-sm font-semibold text-[#1C1917] group-hover:text-[#2C4237] truncate transition">' + escapeHtml(p.name) + '</span>' +
-            '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ECF3EF] text-[#244233] border border-[#C6DDD0] font-tabular shrink-0">' + p.pct + '%</span>' +
-          '</div>' +
-          '<div class="w-full mt-4 space-y-2">' +
-            '<div class="flex items-baseline justify-between gap-2 text-xs font-tabular">' +
-              '<span class="font-semibold text-[#1C1917] truncate">' + escapeHtml(cleanDisplayText(p.statusText)) + '</span>' +
-              (rightMetric ? '<span class="text-[#57534E] shrink-0">' + rightMetric + '</span>' : '') +
-            '</div>' +
-            '<div class="w-full h-1 rounded-full bg-[#EAE6DF] overflow-hidden">' +
-              '<div class="h-full bg-[#2C4237] rounded-full transition-all duration-500" style="width:' + Math.max(4, Math.min(100, p.pct)) + '%"></div>' +
-            '</div>' +
-          '</div>' +
-        '</button>'
-      );
-    }).join('');
+    const elTamuHadir = document.getElementById('kpiTamuHadir');
+    const elTamuBar = document.getElementById('kpiTamuBar');
+    const elTamuRatio = document.getElementById('kpiTamuRatio');
+    if (elTamuHadir) elTamuHadir.textContent = m.hadirPax + ' / ' + targetTotal + ' Pax';
+    if (elTamuBar) elTamuBar.style.width = Math.max(4, regRatioPct) + '%';
+    if (elTamuRatio) elTamuRatio.textContent = totalRegPax + ' pax terdaftar (' + hadirPct + '% hadir)';
 
-    if (state.role === 'couple' && window.Chart) {
+    // Chart.js Visualizations (3 Donuts + 1 Grouped Vertical Bar)
+    if (window.Chart) {
       const finPillars = m.pillars.slice(0, 5);
-      const ctxBar = document.getElementById('budgetPillarChart');
-      if (ctxBar) {
-        if (pillarChart) {
-          try { pillarChart.destroy(); } catch(e) {}
-          pillarChart = null;
+      const earthPalette = ['#4F6B4E', '#C89B4B', '#567894', '#C2766E', '#8D9E8B'];
+
+      // Donut 1: Anggaran per Kategori
+      const ctxCat = document.getElementById('donutCategoryChart');
+      const catCenterTop = document.getElementById('donutCategoryCenterTop');
+      const catCenterVal = document.getElementById('donutCategoryCenterVal');
+      if (ctxCat) {
+        if (donutCategoryChart) { try { donutCategoryChart.destroy(); } catch(e) {} donutCategoryChart = null; }
+        const catData = finPillars.map(function(p) { return Math.max(1, Number(p.pagu || 0)); });
+        const catLabels = ['Akad & Resepsi', 'Pre-Wedding', 'Seserahan', 'Mahar', 'Admin KUA'];
+        if (catCenterTop) catCenterTop.textContent = isCommittee ? 'Serapan' : 'Estimasi';
+        if (catCenterVal) catCenterVal.textContent = isCommittee ? serapanDisplay : ('Rp ' + Math.round(m.totalPagu / 1000000) + ' jt');
+
+        try {
+          donutCategoryChart = new Chart(ctxCat, {
+            type: 'doughnut',
+            data: {
+              labels: catLabels,
+              datasets: [{
+                data: catData,
+                backgroundColor: earthPalette,
+                borderWidth: 2,
+                borderColor: '#FFFFFF'
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: '70%',
+              animation: { duration: 250 },
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  callbacks: {
+                    label: function(c) {
+                      return isCommittee
+                        ? ' ' + c.label + ': Privasi'
+                        : ' ' + c.label + ': ' + formatRp(c.raw);
+                    }
+                  }
+                }
+              }
+            }
+          });
+        } catch(e) {}
+
+        renderDonutLegendList('donutCategoryLegend', finPillars.map(function(p, idx) {
+          return {
+            color: earthPalette[idx],
+            label: catLabels[idx],
+            valueText: isCommittee ? p.pct + '%' : ('Rp ' + (Number(p.pagu || 0) / 1000000).toFixed(1) + 'jt')
+          };
+        }));
+      }
+
+      // Donut 2: Status RSVP Tamu
+      const ctxRsvp = document.getElementById('donutRsvpChart');
+      const rsvpCenterVal = document.getElementById('donutRsvpCenterVal');
+      if (ctxRsvp) {
+        if (donutRsvpChart) { try { donutRsvpChart.destroy(); } catch(e) {} donutRsvpChart = null; }
+        let paxHadir = 0;
+        let paxMenunggu = 0;
+        let paxBerhalangan = 0;
+        (state.data.tamu || []).forEach(function(g) {
+          const px = Number(g.pax || 0);
+          if (g.rsvp === 'Hadir') paxHadir += px;
+          else if (g.rsvp === 'Tidak Hadir') paxBerhalangan += px;
+          else paxMenunggu += px;
+        });
+        if (rsvpCenterVal) rsvpCenterVal.textContent = hadirPct + '%';
+
+        const rsvpHasAny = (paxHadir + paxMenunggu + paxBerhalangan) > 0;
+        try {
+          donutRsvpChart = new Chart(ctxRsvp, {
+            type: 'doughnut',
+            data: {
+              labels: ['Hadir', 'Menunggu', 'Berhalangan'],
+              datasets: [{
+                data: rsvpHasAny ? [paxHadir, paxMenunggu, paxBerhalangan] : [1, 0, 0],
+                backgroundColor: ['#4F6B4E', '#C89B4B', '#C2766E'],
+                borderWidth: 2,
+                borderColor: '#FFFFFF'
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: '70%',
+              animation: { duration: 250 },
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  callbacks: {
+                    label: function(c) { return ' ' + c.label + ': ' + c.raw + ' Pax'; }
+                  }
+                }
+              }
+            }
+          });
+        } catch(e) {}
+
+        renderDonutLegendList('donutRsvpLegend', [
+          { color: '#4F6B4E', label: 'Hadir', valueText: paxHadir + ' Pax' },
+          { color: '#C89B4B', label: 'Menunggu', valueText: paxMenunggu + ' Pax' },
+          { color: '#C2766E', label: 'Berhalangan', valueText: paxBerhalangan + ' Pax' }
+        ]);
+      }
+
+      // Donut 3: Komposisi Mahar (Mempelai) / Grup Tamu (Panitia)
+      const ctxMahar = document.getElementById('donutMaharGroupChart');
+      const maharTitleEl = document.getElementById('donutMaharTitle');
+      const maharCenterTop = document.getElementById('donutMaharCenterTop');
+      const maharCenterVal = document.getElementById('donutMaharCenterVal');
+      if (ctxMahar) {
+        if (donutMaharGroupChart) { try { donutMaharGroupChart.destroy(); } catch(e) {} donutMaharGroupChart = null; }
+        let d3Labels = [];
+        let d3Data = [];
+        let d3Colors = ['#4F6B4E', '#C89B4B', '#567894'];
+        let d3Legend = [];
+
+        if (!isCommittee) {
+          if (maharTitleEl) maharTitleEl.textContent = 'Komposisi Mahar';
+          if (maharCenterTop) maharCenterTop.textContent = 'Terkumpul';
+          let lotColl = 0; let lotTgt = 27;
+          let gramColl = 0; let gramTgt = 6;
+          let tunaiReal = 0;
+          let maharEstTotal = 0;
+          let maharRealTotal = 0;
+          (state.data.maharTargets || []).forEach(function(t) {
+            maharEstTotal += Number(t.totalEstimasi || 0);
+            maharRealTotal += Number(t.realisasi || 0);
+            if (/saham|bssr/i.test(t.instrumen)) {
+              lotColl = Number(t.collectedVolume || 0);
+              lotTgt = Number(t.targetJumlah || 27);
+            } else if (/emas|logam\s*mulia/i.test(t.instrumen)) {
+              gramColl = Number(t.collectedVolume || 0);
+              gramTgt = Number(t.targetJumlah || 6);
+            } else {
+              tunaiReal = Number(t.realisasi || 0);
+            }
+          });
+          const mPct = maharEstTotal > 0 ? Math.round((maharRealTotal / maharEstTotal) * 100) : 0;
+          if (maharCenterVal) maharCenterVal.textContent = mPct + '%';
+
+          d3Labels = ['Saham BSSR', 'Emas LM', 'Uang Tunai'];
+          const lotRealObj = (state.data.maharTargets || []).find(function(t) { return /saham|bssr/i.test(t.instrumen); });
+          const gramRealObj = (state.data.maharTargets || []).find(function(t) { return /emas|logam\s*mulia/i.test(t.instrumen); });
+          d3Data = [
+            Math.max(1, Number((lotRealObj && lotRealObj.realisasi) || 0)),
+            Math.max(1, Number((gramRealObj && gramRealObj.realisasi) || 0)),
+            Math.max(1, tunaiReal)
+          ];
+          d3Legend = [
+            { color: '#4F6B4E', label: 'Saham BSSR', valueText: lotColl + '/' + lotTgt + ' Lot' },
+            { color: '#C89B4B', label: 'Emas LM', valueText: gramColl + '/' + gramTgt + ' gr' },
+            { color: '#567894', label: 'Uang Tunai', valueText: 'Rp ' + (tunaiReal / 1000000).toFixed(1) + 'jt' }
+          ];
+        } else {
+          if (maharTitleEl) maharTitleEl.textContent = 'Distribusi Tamu';
+          if (maharCenterTop) maharCenterTop.textContent = 'Terdaftar';
+          if (maharCenterVal) maharCenterVal.textContent = String(totalRegPax);
+          let famPax = 0; let cppGen = 0; let cpwGen = 0;
+          (state.data.tamu || []).forEach(function(g) {
+            const px = Number(g.pax || 0);
+            if (g.kelompok === 'Keluarga Inti') famPax += px;
+            else if (g.side === 'CPP') cppGen += px;
+            else cpwGen += px;
+          });
+          d3Labels = ['Keluarga Inti', 'Umum CPP', 'Umum CPW'];
+          d3Data = (famPax + cppGen + cpwGen) > 0 ? [famPax, cppGen, cpwGen] : [1, 0, 0];
+          d3Colors = ['#4F6B4E', '#567894', '#C2766E'];
+          d3Legend = [
+            { color: '#4F6B4E', label: 'Keluarga Inti', valueText: famPax + ' Pax' },
+            { color: '#567894', label: 'Umum CPP', valueText: cppGen + ' Pax' },
+            { color: '#C2766E', label: 'Umum CPW', valueText: cpwGen + ' Pax' }
+          ];
         }
+
+        try {
+          donutMaharGroupChart = new Chart(ctxMahar, {
+            type: 'doughnut',
+            data: {
+              labels: d3Labels,
+              datasets: [{
+                data: d3Data,
+                backgroundColor: d3Colors,
+                borderWidth: 2,
+                borderColor: '#FFFFFF'
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: '70%',
+              animation: { duration: 250 },
+              plugins: { legend: { display: false } }
+            }
+          });
+        } catch(e) {}
+        renderDonutLegendList('donutMaharLegend', d3Legend);
+      }
+
+      // Grouped Vertical Bar Chart: Estimasi vs Realisasi
+      const ctxBar = document.getElementById('budgetPillarChart');
+      if (ctxBar && !isCommittee) {
+        if (pillarChart) { try { pillarChart.destroy(); } catch(e) {} pillarChart = null; }
         try {
           pillarChart = new Chart(ctxBar, {
             type: 'bar',
@@ -572,42 +790,44 @@
               labels: ['Akad/Resepsi', 'Pre-Wed', 'Seserahan', 'Mahar', 'Admin KUA'],
               datasets: [
                 {
-                  label: 'Pagu Anggaran',
+                  label: 'Estimasi',
                   data: finPillars.map(function(p) { return p.pagu; }),
-                  backgroundColor: '#EAE6DF',
-                  borderColor: '#D6D1C7',
-                  borderWidth: 1,
-                  borderRadius: 6
+                  backgroundColor: '#B8C9B6',
+                  borderRadius: 4,
+                  barPercentage: 0.7,
+                  categoryPercentage: 0.65
                 },
                 {
-                  label: 'Realisasi Aktual',
+                  label: 'Realisasi',
                   data: finPillars.map(function(p) { return p.real; }),
-                  backgroundColor: '#2C4237',
-                  borderRadius: 6
+                  backgroundColor: '#3F5940',
+                  borderRadius: 4,
+                  barPercentage: 0.7,
+                  categoryPercentage: 0.65
                 }
               ]
             },
             options: {
               responsive: true,
               maintainAspectRatio: false,
-              animation: { duration: 300 },
+              animation: { duration: 250 },
               scales: {
                 y: {
                   beginAtZero: true,
-                  grid: { color: '#EAE6DF' },
+                  grid: { color: '#EAE5DF' },
                   ticks: {
-                    color: '#78716C',
-                    font: { size: 10, weight: '600' },
-                    callback: function(v) { return 'Rp' + (v / 1000000).toFixed(0) + 'jt'; }
+                    color: '#5E5852',
+                    font: { size: 11, weight: '500' },
+                    callback: function(v) { return 'Rp ' + (v / 1000000).toFixed(0) + 'jt'; }
                   }
                 },
                 x: {
                   grid: { display: false },
-                  ticks: { color: '#57534E', font: { size: 10, weight: '600' } }
+                  ticks: { color: '#2C2A29', font: { size: 11, weight: '600' } }
                 }
               },
               plugins: {
-                legend: { position: 'bottom', labels: { boxWidth: 10, color: '#57534E', font: { size: 11, weight: '600' } } },
+                legend: { display: false },
                 tooltip: {
                   callbacks: {
                     label: function(c) { return ' ' + c.dataset.label + ': ' + formatRp(c.raw); }
@@ -618,57 +838,72 @@
           });
         } catch(e) {}
       }
+    }
 
-      const ctxShare = document.getElementById('realisasiShareChart');
-      if (ctxShare) {
-        if (shareChart) {
-          try { shareChart.destroy(); } catch(e) {}
-          shareChart = null;
-        }
-        try {
-          shareChart = new Chart(ctxShare, {
-            type: 'doughnut',
-            data: {
-              labels: ['Akad & Resepsi', 'Pre-Wedding', 'Seserahan', 'Mahar', 'Admin KUA'],
-              datasets: [{
-                data: finPillars.map(function(p) { return p.real; }),
-                backgroundColor: ['#2C4237', '#9A7B4F', '#5B7A67', '#C4A476', '#991B1B'],
-                borderWidth: 2,
-                borderColor: '#FFFFFF'
-              }]
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              animation: { duration: 300 },
-              cutout: '64%',
-              plugins: {
-                legend: { position: 'bottom', labels: { boxWidth: 10, color: '#57534E', font: { size: 11, weight: '600' } } },
-                tooltip: {
-                  callbacks: {
-                    label: function(c) { return ' ' + c.label + ': ' + formatRp(c.raw); }
-                  }
-                }
-              }
-            }
+    // Right Column (35%): Agenda Terdekat Interactive Checklist + Vendor Due List
+    const agendaEl = document.getElementById('overviewAgendaList');
+    if (agendaEl) {
+      const agendaItems = [];
+      (state.data.timeline || []).forEach(function(t) {
+        if (t.agenda) {
+          agendaItems.push({
+            src: 'timeline',
+            id: t.id,
+            title: t.agenda,
+            sub: t.fase || t.target || '',
+            done: String(t.status || '').indexOf('Selesai') === 0
           });
-        } catch(e) {}
+        }
+      });
+      if (agendaItems.length < 5) {
+        (state.data.weddingTracker || []).forEach(function(w) {
+          if (!isItemUnused(w) && w.item && agendaItems.length < 6) {
+            agendaItems.push({
+              src: 'weddingTracker',
+              id: w.id,
+              title: w.item,
+              sub: w.pic || w.kategori || '',
+              done: String(w.status || '').indexOf('Selesai') === 0
+            });
+          }
+        });
       }
+      const pendingFirst = agendaItems.slice().sort(function(a, b) { return Number(a.done) - Number(b.done); }).slice(0, 5);
+      agendaEl.innerHTML = pendingFirst.length
+        ? pendingFirst.map(function(ag) {
+            return (
+              '<label class="flex items-start gap-3 min-h-[44px] py-2 px-2.5 rounded-xl hover:bg-[#F5F2ED] cursor-pointer transition">' +
+                '<input type="checkbox" class="agenda-checkbox mt-0.5" data-agenda-src="' + ag.src + '" data-agenda-id="' + escapeHtml(ag.id) + '" ' + (ag.done ? 'checked' : '') + ' />' +
+                '<div class="min-w-0 flex-1">' +
+                  '<p class="text-xs font-medium ' + (ag.done ? 'line-through text-[#5E5852]' : 'text-[#2C2A29]') + '">' + escapeHtml(ag.title) + '</p>' +
+                  (ag.sub ? '<p class="text-[11px] text-[#5E5852]">' + escapeHtml(ag.sub) + '</p>' : '') +
+                '</div>' +
+              '</label>'
+            );
+          }).join('')
+        : '<p class="text-xs text-[#5E5852] py-2">Belum ada agenda persiapan.</p>';
+    }
 
-      const listEl = document.getElementById('pillarConsolidationList');
-      if (listEl) {
-        listEl.innerHTML = finPillars.map(function(p) {
-          return (
-            '<div class="flex items-center justify-between text-xs py-2.5 border-b border-[#EAE6DF] last:border-0">' +
-              '<span class="font-semibold text-[#1C1917] truncate">' + escapeHtml(p.name) + '</span>' +
-              '<div class="flex items-center gap-2 font-tabular shrink-0">' +
-                '<span class="text-[#2C4237] font-bold">' + formatRp(p.real) + '</span>' +
-                '<span class="text-[#78716C] font-medium text-[11px]">(' + (p.pagu > 0 ? ((p.real / p.pagu) * 100).toFixed(0) : '0') + '%)</span>' +
-              '</div>' +
-            '</div>'
-          );
-        }).join('');
-      }
+    const vendorDueEl = document.getElementById('overviewVendorDueList');
+    if (vendorDueEl) {
+      const dueVendors = (state.data.vendors || [])
+        .filter(function(v) { return String(v.statusPembayaran || '').indexOf('Lunas') === -1; })
+        .slice(0, 4);
+      vendorDueEl.innerHTML = dueVendors.length
+        ? dueVendors.map(function(v) {
+            return (
+              '<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#FBF9F6] border border-[#EAE5DF]">' +
+                '<div class="min-w-0">' +
+                  '<p class="text-xs font-semibold text-[#2C2A29] truncate">' + escapeHtml(v.nama) + '</p>' +
+                  '<p class="text-[11px] text-[#7D5112]">' + escapeHtml(v.statusPembayaran || 'Belum Bayar') + '</p>' +
+                '</div>' +
+                '<span class="text-xs font-semibold text-[#2C2A29] font-tabular shrink-0">' +
+                  (isCommittee ? 'Privasi' : formatRp(v.sisaPembayaran)) +
+                '</span>' +
+              '</div>'
+            );
+          }).join('')
+        : '<p class="text-xs text-[#5E5852] py-2">Semua vendor sudah lunas.</p>';
     }
   }
 
@@ -1235,11 +1470,93 @@
     }).join('');
   }
 
+  function navigateToModule(navKey) {
+    state.activeNav = navKey;
+    if (navKey === 'overview') {
+      switchMainTab('master');
+    } else if (navKey === 'anggaran') {
+      if (state.activeSubMod === 'mahar') state.activeSubMod = 'tracker';
+      const subBar = document.getElementById('anggaranSubmodBar');
+      if (subBar) subBar.classList.remove('hidden');
+      switchMainTab('modules');
+    } else if (navKey === 'mahar') {
+      if (state.role === 'committee') {
+        openRoleUnlockModal();
+        return;
+      }
+      state.activeSubMod = 'mahar';
+      const subBar = document.getElementById('anggaranSubmodBar');
+      if (subBar) subBar.classList.add('hidden');
+      switchMainTab('modules');
+    } else if (navKey === 'tamu') {
+      switchMainTab('guests');
+    } else if (navKey === 'vendor') {
+      switchMainTab('vendors');
+      const bVendors = document.getElementById('btnSubVendors');
+      if (bVendors) bVendors.click();
+    } else if (navKey === 'rundown') {
+      switchMainTab('vendors');
+      const bRundown = document.getElementById('btnSubRundown');
+      if (bRundown) bRundown.click();
+    } else if (navKey === 'setup') {
+      switchMainTab('setup');
+    }
+  }
+
+  function updateNavHighlightUI() {
+    const activeKey = state.activeTab === 'setup'
+      ? 'setup'
+      : (state.activeNav || (state.activeTab === 'master' ? 'overview' : state.activeTab));
+
+    const titles = {
+      overview: 'Ringkasan Persiapan Pernikahan',
+      anggaran: 'Anggaran & Rencana Biaya',
+      mahar: 'Akumulasi & Cicilan Mahar',
+      tamu: 'Daftar Tamu & Administrasi KUA',
+      vendor: 'Direktori Vendor & Pembayaran',
+      rundown: 'Rundown & Timeline Acara',
+      setup: 'Pengaturan & Jadwal Master'
+    };
+    const dtTitle = document.getElementById('desktopPageTitle');
+    if (dtTitle && titles[activeKey]) dtTitle.textContent = titles[activeKey];
+
+    document.querySelectorAll('.nav-module-btn').forEach(function(btn) {
+      const k = btn.getAttribute('data-nav');
+      const isDesktopSidebar = Boolean(btn.closest('aside'));
+      if (isDesktopSidebar) {
+        if (k === activeKey) {
+          btn.className = 'nav-module-btn w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-3 transition bg-[#EEF3EE] text-[#2C2A29] border border-[#D4E0D4]';
+        } else {
+          btn.className = 'nav-module-btn w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs font-medium flex items-center gap-3 transition text-[#5E5852] hover:bg-[#F5F2ED] border border-transparent';
+        }
+      } else {
+        if (k === activeKey) {
+          btn.className = 'nav-module-btn shrink-0 min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold bg-[#EEF3EE] text-[#2C2A29] border border-[#D4E0D4] transition';
+        } else {
+          btn.className = 'nav-module-btn shrink-0 min-h-[44px] px-4 py-2 rounded-full text-xs font-medium bg-[#FFFFFF] text-[#5E5852] border border-[#EAE5DF] transition';
+        }
+      }
+    });
+
+    document.querySelectorAll('.submod-btn').forEach(function(b) {
+      if (b.getAttribute('data-submod') === state.activeSubMod) {
+        b.className = 'submod-btn shrink-0 min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold bg-[#EEF3EE] text-[#2C2A29] border border-[#D4E0D4]';
+      } else {
+        b.className = 'submod-btn shrink-0 min-h-[44px] px-4 py-2 rounded-full text-xs font-medium bg-[#FFFFFF] text-[#5E5852] border border-[#EAE5DF] hover:bg-[#F5F2ED]';
+      }
+    });
+  }
+
   function switchMainTab(tabName) {
     if (state.activeTab !== 'setup' && tabName === 'setup') {
       state.previousTab = state.activeTab || 'master';
     }
     state.activeTab = tabName;
+    if (tabName === 'master') state.activeNav = 'overview';
+    else if (tabName === 'guests') state.activeNav = 'tamu';
+    else if (tabName === 'setup') state.activeNav = 'setup';
+    else if (tabName === 'modules') state.activeNav = (state.activeSubMod === 'mahar') ? 'mahar' : 'anggaran';
+
     ['master', 'modules', 'guests', 'vendors', 'setup'].forEach(function(t) {
       const el = document.getElementById('tab-' + t);
       if (el) {
@@ -1248,24 +1565,11 @@
       }
     });
 
-    const tabLabels = {
-      master: 'Ringkas',
-      modules: 'Persiapan',
-      guests: 'Tamu',
-      vendors: 'Acara',
-      setup: 'Pengaturan'
-    };
-    const lblCur = document.getElementById('labelCurrentNavTab');
-    if (lblCur && tabLabels[tabName]) lblCur.textContent = tabLabels[tabName];
-
-    document.querySelectorAll('.bottom-nav-btn').forEach(function(btn) {
-      const bTab = btn.getAttribute('data-tab');
-      if (bTab === tabName) {
-        btn.className = 'bottom-nav-btn min-h-[44px] min-w-[44px] px-3 py-1.5 rounded-full text-xs font-semibold transition flex flex-col sm:flex-row items-center justify-center gap-1 text-[#2C4237] bg-[#ECF3EF] border border-[#C6DDD0] active-pill-indicator active:scale-95';
-      } else {
-        btn.className = 'bottom-nav-btn min-h-[44px] min-w-[44px] px-3 py-1.5 rounded-full text-xs font-medium transition flex flex-col sm:flex-row items-center justify-center gap-1 text-[#57534E] hover:text-[#1C1917] hover:bg-[#EFECE6] border border-transparent active:scale-95';
-      }
-    });
+    const subBar = document.getElementById('anggaranSubmodBar');
+    if (subBar) {
+      if (tabName === 'modules' && state.activeSubMod === 'mahar') subBar.classList.add('hidden');
+      else if (tabName === 'modules') subBar.classList.remove('hidden');
+    }
 
     const menuPopup = document.getElementById('floatingNavMenuPopup');
     if (menuPopup) menuPopup.classList.add('hidden');
@@ -1276,15 +1580,16 @@
     if (btnSetup && lblSetup && icnSetup) {
       if (tabName === 'setup') {
         lblSetup.textContent = 'Kembali';
-        btnSetup.className = 'min-h-[44px] px-3 py-1.5 rounded-full bg-[#ECF3EF] text-[#244233] border border-[#C6DDD0] text-xs font-semibold flex items-center gap-1.5 transition active:scale-95';
+        btnSetup.className = 'min-h-[44px] min-w-[44px] p-2 rounded-full bg-[#EEF3EE] text-[#2C432D] border border-[#D4E0D4] flex items-center justify-center transition';
         icnSetup.setAttribute('data-lucide', 'arrow-left');
       } else {
         lblSetup.textContent = 'Pengaturan';
-        btnSetup.className = 'min-h-[44px] px-3 py-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#EFECE6] text-[#57534E] border border-[#EAE6DF] text-xs font-medium flex items-center gap-1.5 transition active:scale-95';
+        btnSetup.className = 'min-h-[44px] min-w-[44px] p-2 rounded-full bg-[#F5F2ED] hover:bg-[#EFECE6] border border-[#EAE5DF] text-[#5E5852] flex items-center justify-center transition';
         icnSetup.setAttribute('data-lucide', 'sliders-horizontal');
       }
     }
 
+    updateNavHighlightUI();
     refreshAll();
   }
 
@@ -1305,12 +1610,15 @@
 
   function updateFloatingNavVisibility() {
     const nav = document.querySelector('.floating-dock-nav');
+    const mobCta = document.querySelector('.floating-mobile-cta');
     const iosBanner = document.getElementById('iosInstallBanner');
     if (isAnyModalOpen()) {
       if (nav) nav.classList.add('nav-hidden');
+      if (mobCta) mobCta.classList.add('nav-hidden');
       if (iosBanner) iosBanner.classList.add('nav-hidden');
     } else {
       if (nav) nav.classList.remove('nav-hidden');
+      if (mobCta) mobCta.classList.remove('nav-hidden');
       if (iosBanner) iosBanner.classList.remove('nav-hidden');
     }
   }
@@ -2437,6 +2745,46 @@
       });
     }
 
+    document.querySelectorAll('.nav-module-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        navigateToModule(btn.getAttribute('data-nav'));
+      });
+    });
+
+    safeOn('btnDesktopUpdate', 'click', function() {
+      openQuickStep1();
+    });
+    safeOn('btnSyncSheetsDesktop', 'click', function() {
+      syncFromAppsScript(false);
+    });
+    safeOn('btnSwitchRoleDesktop', 'click', function() {
+      openRoleUnlockModal();
+    });
+    safeOn('btnEditCoupleNamesDesktop', 'click', function() {
+      openCoupleNameModal();
+    });
+    safeOn('btnInlineUnlockKpi', 'click', function() {
+      openRoleUnlockModal();
+    });
+    safeOn('btnUnlockBarChart', 'click', function() {
+      openRoleUnlockModal();
+    });
+
+    safeOn('overviewAgendaList', 'change', async function(e) {
+      const chk = e.target.closest('input.agenda-checkbox');
+      if (!chk) return;
+      const src = chk.getAttribute('data-agenda-src');
+      const id = chk.getAttribute('data-agenda-id');
+      const list = state.data[src] || [];
+      const item = list.find(function(x) { return String(x.id) === String(id); });
+      if (!item) return;
+      item.status = chk.checked ? (src === 'timeline' ? 'Selesai' : 'Selesai ✅') : (src === 'timeline' ? 'Dalam Proses' : 'Dalam Proses ⏳');
+      saveLocalState();
+      refreshAll();
+      showToast('Status agenda "' + (item.agenda || item.item) + '" diperbarui.');
+      await pushToAppsScript(src === 'timeline' ? 'update_timeline' : 'update_wedding_tracker', item);
+    });
+
     document.querySelectorAll('.bottom-nav-btn').forEach(function(btn) {
       btn.addEventListener('click', function() {
         switchMainTab(btn.getAttribute('data-tab'));
@@ -2920,11 +3268,15 @@
       const bRundown = document.getElementById('btnSubRundown');
       const bVendors = document.getElementById('btnSubVendors');
       const bTimeline = document.getElementById('btnSubTimeline');
-      const actCls = 'px-4 py-2 rounded-full min-h-[44px] text-xs font-semibold bg-[#ECF3EF] text-[#244233] border border-[#C6DDD0]';
-      const inactCls = 'px-4 py-2 rounded-full min-h-[44px] text-xs font-medium bg-[#FFFFFF] text-[#57534E] border border-[#EAE6DF] hover:bg-[#EFECE6]';
+      const actCls = 'px-4 py-2 rounded-full min-h-[44px] text-xs font-semibold bg-[#EEF3EE] text-[#2C2A29] border border-[#D4E0D4]';
+      const inactCls = 'px-4 py-2 rounded-full min-h-[44px] text-xs font-medium bg-[#FFFFFF] text-[#5E5852] border border-[#EAE5DF] hover:bg-[#F5F2ED]';
       if (bRundown) bRundown.className = (v === 'rundown' ? actCls : inactCls);
       if (bVendors) bVendors.className = (v === 'vendors' ? actCls : inactCls);
       if (bTimeline) bTimeline.className = (v === 'timeline' ? actCls : inactCls);
+      if (state.activeTab === 'vendors') {
+        state.activeNav = (v === 'vendors') ? 'vendor' : 'rundown';
+        updateNavHighlightUI();
+      }
     }
 
     safeOn('btnSubRundown', 'click', function() { setVendorSubView('rundown'); });

@@ -1,8 +1,8 @@
 /* ==========================================================================
-   WARM EDITORIAL MINIMALIST — Farhan & Indira Wedding Tracker PWA
-   Palette: Warm Alabaster (#F9F8F6), Surface (#FFFFFF), Warm Stone (#F3F1EC),
-            Hairline (#EAE6DF), Deep Warm Charcoal (#1C1917), Warm Slate (#57534E),
-            Deep Botanical Sage (#2C4237), Champagne Bronze (#9A7B4F)
+   EDITORIAL BOTANICAL DASHBOARD — Farhan & Indira Wedding Planner PWA
+   Palette: Warm Alabaster (#FBF9F6), White (#FFFFFF), Soft Sage (#EEF3EE / #F0F4F0),
+            Soft Blush (#FAF2F0), Hairline (#EAE5DF), Espresso (#2C2A29),
+            Warm Stone Gray (#5E5852), Deep Botanical Sage (#3F5940 / #314732)
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -67,43 +67,40 @@ button, input, select, a, [role="button"] {
 textarea,
 .btn,
 .bottom-nav-btn,
-.jump-card-btn,
+.nav-module-btn,
 .submod-btn,
 .guest-tab-btn,
 #btnUnlockHero,
 #btnSwitchRole,
 #btnSyncSheets,
-#btnOpenSetup,
-#btnToggleNavMenu {
+#btnOpenSetup {
   pointer-events: auto !important;
   cursor: pointer !important;
   touch-action: manipulation !important;
 }
 
 /* --------------------------------------------------------------------------
-   2. WARM EDITORIAL DESIGN TOKENS
+   2. EDITORIAL BOTANICAL DESIGN TOKENS
    -------------------------------------------------------------------------- */
 :root {
-  --bg-base: #F9F8F6;
+  --bg-base: #FBF9F6;
   --bg-surface: #FFFFFF;
-  --bg-inset: #F3F1EC;
+  --bg-sage-tint: #EEF3EE;
+  --bg-sage-kpi: #F0F4F0;
+  --bg-blush-tint: #FAF2F0;
+  --border-blush: #EFE2DE;
+  --bg-inset: #F5F2ED;
   --bg-hover: #EFECE6;
-  --border-hairline: #EAE6DF;
-  --text-primary: #1C1917;
-  --text-secondary: #57534E;
-  --text-muted: #78716C;
-  --accent-sage: #2C4237;
-  --accent-sage-hover: #21332A;
-  --accent-champagne: #9A7B4F;
-  --chip-success-bg: #ECF3EF;
-  --chip-success-border: #C6DDD0;
-  --chip-success-text: #244233;
-  --chip-warn-bg: #FBF5EB;
-  --chip-warn-border: #EBD9BC;
-  --chip-warn-text: #8A5A19;
-  --chip-danger-bg: #FDF2F2;
-  --chip-danger-border: #F8D0D0;
-  --chip-danger-text: #991B1B;
+  --border-hairline: #EAE5DF;
+  --text-primary: #2C2A29;
+  --text-secondary: #5E5852;
+  --accent-sage: #3F5940;
+  --accent-sage-hover: #314732;
+  --chart-sage: #4F6B4E;
+  --chart-sage-light: #B8C9B6;
+  --chart-ochre: #C89B4B;
+  --chart-slate-blue: #567894;
+  --chart-terracotta: #C2766E;
 }
 
 * {
@@ -134,156 +131,109 @@ body {
 
 .font-tabular,
 .font-mono-num {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum' 1;
 }
 
 ::selection {
-  background-color: #ECF3EF;
-  color: #244233;
+  background-color: #EEF3EE;
+  color: #2C2A29;
 }
 
 /* --------------------------------------------------------------------------
-   3. EDITORIAL CARDS & SURFACES
+   3. CARDS & SURFACES
    -------------------------------------------------------------------------- */
+.editorial-card,
 .glass-card,
-.bento-surface,
-.gh-box,
-.gh-card {
-  background-color: #FFFFFF !important;
-  border: 1px solid #EAE6DF !important;
-  border-radius: 16px !important;
-  box-shadow: 0 2px 10px rgba(28, 25, 23, 0.03) !important;
-  color: #1C1917 !important;
+.bento-surface {
+  background-color: #FFFFFF;
+  border: 1px solid #EAE5DF;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(44, 42, 41, 0.03);
+  color: #2C2A29;
   transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
-.glass-card-hover:hover,
-.bento-surface:hover {
-  border-color: #D6D1C7 !important;
-}
-
-.gh-inset,
-.inset-surface {
-  background-color: #F3F1EC !important;
-  border: 1px solid #EAE6DF !important;
-  border-radius: 12px !important;
-}
-
-header.glass-card {
-  background: rgba(249, 248, 246, 0.92) !important;
-  border-bottom: 1px solid #EAE6DF !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
 /* --------------------------------------------------------------------------
-   4. BUTTONS & CONTROLS (min 44x44px touch targets)
+   4. BUTTONS, INPUTS & CONTROLS (min 44x44px touch targets)
    -------------------------------------------------------------------------- */
-.btn-primary,
-.fab-burgundy,
-.bg-rose-600 {
-  min-height: 44px;
-  background-color: #2C4237 !important;
-  border: 1px solid transparent !important;
-  color: #FFFFFF !important;
-  font-weight: 600 !important;
-  border-radius: 9999px !important;
-  box-shadow: 0 2px 6px rgba(44, 66, 55, 0.18) !important;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.18s cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-.btn-primary:hover,
-.fab-burgundy:hover,
-.bg-rose-600:hover {
-  background-color: #21332A !important;
-  color: #FFFFFF !important;
-}
-
-.btn-primary:active,
-.fab-burgundy:active,
-.bg-rose-600:active {
-  transform: scale(0.97) !important;
-}
-
-.btn-secondary {
-  min-height: 44px;
-  background-color: #F3F1EC !important;
-  border: 1px solid #EAE6DF !important;
-  color: #57534E !important;
-  border-radius: 9999px !important;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.18s cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-.btn-secondary:hover {
-  background-color: #EFECE6 !important;
-  color: #1C1917 !important;
-}
-
-.action-card-btn {
-  min-height: 44px;
-  background-color: #FFFFFF !important;
-  border: 1px solid #EAE6DF !important;
-  border-radius: 16px !important;
-  transition: all 0.18s ease;
-}
-
-.action-card-btn:hover {
-  background-color: #EFECE6 !important;
-  border-color: #9A7B4F !important;
-}
-
-.action-card-btn:active {
-  transform: scale(0.98);
-}
-
-/* --------------------------------------------------------------------------
-   5. INPUTS, SELECTS & TEXTAREAS
-   -------------------------------------------------------------------------- */
-input,
+input:not([type="checkbox"]),
 select,
 textarea {
   min-height: 44px;
-  background-color: #F3F1EC !important;
-  border: 1px solid #EAE6DF !important;
-  color: #1C1917 !important;
+  background-color: #F5F2ED !important;
+  border: 1px solid #EAE5DF !important;
+  color: #2C2A29 !important;
   border-radius: 12px !important;
   font-size: 13px !important;
   padding: 8px 12px !important;
   transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-input:focus,
+input:not([type="checkbox"]):focus,
 select:focus,
 textarea:focus {
   background-color: #FFFFFF !important;
-  border-color: #2C4237 !important;
+  border-color: #3F5940 !important;
   outline: none !important;
-  box-shadow: 0 0 0 3px rgba(44, 66, 55, 0.12) !important;
-  color: #1C1917 !important;
+  box-shadow: 0 0 0 3px rgba(63, 89, 64, 0.14) !important;
+  color: #2C2A29 !important;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #78716C !important;
+  color: #5E5852 !important;
+  opacity: 0.8;
 }
 
 select option {
   background-color: #FFFFFF !important;
-  color: #1C1917 !important;
+  color: #2C2A29 !important;
+}
+
+/* Agenda Square Precision Checkbox */
+.agenda-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  min-height: 20px !important;
+  min-width: 20px !important;
+  padding: 0 !important;
+  border-radius: 6px !important;
+  border: 1.5px solid #3F5940 !important;
+  background-color: #FFFFFF !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.agenda-checkbox:checked {
+  background-color: #3F5940 !important;
+  border-color: #3F5940 !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-size: 14px 14px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.action-card-btn {
+  min-height: 44px;
+  background-color: #FFFFFF !important;
+  border: 1px solid #EAE5DF !important;
+  border-radius: 14px !important;
+  transition: all 0.18s ease;
+}
+
+.action-card-btn:hover {
+  background-color: #F5F2ED !important;
+  border-color: #3F5940 !important;
 }
 
 /* --------------------------------------------------------------------------
-   6. STATUS DOTS & CHIPS
+   5. STATUS DOTS
    -------------------------------------------------------------------------- */
 .status-dot {
   display: inline-block;
@@ -295,157 +245,44 @@ select option {
 
 .status-confirmed,
 .status-dot-emerald {
-  background-color: #2C4237 !important;
+  background-color: #3F5940 !important;
 }
 
 .status-pending,
 .status-dot-amber {
-  background-color: #9A7B4F !important;
+  background-color: #C89B4B !important;
 }
 
 .status-draft,
 .status-dot-slate {
-  background-color: #78716C !important;
-}
-
-.status-dot-teal {
-  background-color: #2C4237 !important;
-}
-
-.emerald-badge,
-.status-chip-confirmed {
-  background: #ECF3EF !important;
-  border: 1px solid #C6DDD0 !important;
-  color: #244233 !important;
-  border-radius: 9999px !important;
-}
-
-.gold-badge,
-.status-chip-pending {
-  background: #FBF5EB !important;
-  border: 1px solid #EBD9BC !important;
-  color: #8A5A19 !important;
-  border-radius: 9999px !important;
-}
-
-.coral-badge,
-.status-chip-danger {
-  background: #FDF2F2 !important;
-  border: 1px solid #F8D0D0 !important;
-  color: #991B1B !important;
-  border-radius: 9999px !important;
-}
-
-.neutral-badge,
-.status-chip-neutral {
-  background: #F3F1EC !important;
-  border: 1px solid #EAE6DF !important;
-  color: #57534E !important;
-  border-radius: 9999px !important;
+  background-color: #5E5852 !important;
 }
 
 /* --------------------------------------------------------------------------
-   7. FLOATING DOCK NAVIGATION (EDITORIAL LIGHT BLUR)
+   6. MOBILE FLOATING ACTION CTA (AUTO-HIDE ON MODAL)
    -------------------------------------------------------------------------- */
-.floating-dock-nav {
+.floating-mobile-cta {
   position: fixed;
+  right: 16px;
   bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
-  margin-bottom: 0;
-  left: 50%;
-  transform: translate(-50%, 0);
-  width: calc(100% - 32px);
-  max-width: 440px;
-  z-index: 9999;
-  background: rgba(255, 255, 255, 0.92) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid #EAE6DF !important;
-  box-shadow: 0 8px 30px rgba(28, 25, 23, 0.08) !important;
-  border-radius: 9999px !important;
-  padding: 6px 8px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  pointer-events: auto !important;
-  opacity: 1;
-  transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.22s ease !important;
+  z-index: 40;
+  transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.22s ease;
 }
 
-.floating-dock-nav.nav-hidden,
+.floating-mobile-cta.nav-hidden,
 #iosInstallBanner.nav-hidden {
-  transform: translate(-50%, 150%) !important;
+  transform: translateY(140%) !important;
   opacity: 0 !important;
   pointer-events: none !important;
-  transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.22s ease !important;
-}
-
-.bottom-nav-btn {
-  min-height: 44px;
-  min-width: 44px;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 6px 10px !important;
-  color: #57534E !important;
-  border-radius: 9999px !important;
-  transition: transform 0.15s ease, background-color 0.18s ease, color 0.18s ease;
-  user-select: none;
-  -webkit-user-select: none;
-  border: 1px solid transparent;
-}
-
-.bottom-nav-btn:hover {
-  background-color: #EFECE6 !important;
-  color: #1C1917 !important;
-}
-
-.bottom-nav-btn:active {
-  transform: scale(0.95);
-}
-
-.bottom-nav-btn.active,
-.bottom-nav-btn[data-active="true"],
-.bottom-nav-btn.active-pill-indicator {
-  background-color: #ECF3EF !important;
-  color: #2C4237 !important;
-  border-color: #C6DDD0 !important;
-}
-
-#btnFabQuickAction {
-  min-height: 44px;
-  min-width: 44px;
-  padding-left: 16px;
-  padding-right: 16px;
-  border-radius: 9999px !important;
-  background-color: #2C4237 !important;
-  color: #FFFFFF !important;
-  font-weight: 600 !important;
-  border: 1px solid transparent !important;
-  box-shadow: 0 2px 8px rgba(44, 66, 55, 0.22) !important;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  transition: all 0.18s cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-#btnFabQuickAction:hover {
-  background-color: #21332A !important;
-}
-
-#btnFabQuickAction:active {
-  transform: scale(0.95) !important;
 }
 
 /* --------------------------------------------------------------------------
-   8. MODALS & BOTTOM-SHEETS
+   7. MODALS & BOTTOM-SHEETS
    -------------------------------------------------------------------------- */
 .modal-drag-handle {
   width: 40px;
   height: 4px;
-  background-color: #D6D1C7;
+  background-color: #D9D2C9;
   border-radius: 9999px;
   margin: 0 auto 14px auto;
 }
@@ -456,49 +293,28 @@ select option {
 #roleModal,
 .modal-backdrop,
 [id$="Modal"] {
-  background: rgba(28, 25, 23, 0.35) !important;
+  background: rgba(44, 42, 41, 0.35) !important;
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
 }
 
-[id$="Modal"] > div,
-[id$="Modal"] .glass-card {
+[id$="Modal"] > div {
   background-color: #FFFFFF !important;
-  border: 1px solid #EAE6DF !important;
+  border: 1px solid #EAE5DF !important;
   border-radius: 24px 24px 0 0 !important;
-  box-shadow: 0 -12px 40px rgba(28, 25, 23, 0.12) !important;
-  color: #1C1917 !important;
+  box-shadow: 0 -12px 40px rgba(44, 42, 41, 0.14) !important;
+  color: #2C2A29 !important;
 }
 
 @media (min-width: 640px) {
-  [id$="Modal"] > div,
-  [id$="Modal"] .glass-card {
-    border-radius: 24px !important;
-    box-shadow: 0 20px 50px rgba(28, 25, 23, 0.15) !important;
+  [id$="Modal"] > div {
+    border-radius: 20px !important;
+    box-shadow: 0 20px 50px rgba(44, 42, 41, 0.16) !important;
   }
 }
 
-[id$="Modal"] input,
-[id$="Modal"] select,
-[id$="Modal"] textarea {
-  min-height: 44px;
-  background-color: #F3F1EC !important;
-  border: 1px solid #EAE6DF !important;
-  color: #1C1917 !important;
-  border-radius: 12px !important;
-}
-
-[id$="Modal"] input:focus,
-[id$="Modal"] select:focus,
-[id$="Modal"] textarea:focus {
-  background-color: #FFFFFF !important;
-  border-color: #2C4237 !important;
-  outline: none !important;
-  box-shadow: 0 0 0 3px rgba(44, 66, 55, 0.12) !important;
-}
-
 /* --------------------------------------------------------------------------
-   8b. SPLASH & SAFE AREA INSETS
+   8. SPLASH, SCROLLBARS & ANIMATIONS
    -------------------------------------------------------------------------- */
 #splash-screen,
 #appSplashScreen,
@@ -517,30 +333,19 @@ select option {
   visibility: hidden !important;
 }
 
-header {
-  padding-top: max(10px, env(safe-area-inset-top, 0px)) !important;
-}
-
-/* --------------------------------------------------------------------------
-   9. TYPOGRAPHY & SCROLLBARS
-   -------------------------------------------------------------------------- */
-a:hover {
-  text-decoration: underline;
-}
-
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F9F8F6;
+  background: #FBF9F6;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D6D1C7;
+  background: #D9D2C9;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9A7B4F;
+  background: #3F5940;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -557,25 +362,14 @@ a:hover {
 }
 
 .skeleton-shimmer {
-  background: linear-gradient(
-    90deg,
-    #F3F1EC 25%,
-    #EFECE6 50%,
-    #F3F1EC 75%
-  ) !important;
+  background: linear-gradient(90deg, #F5F2ED 25%, #EFECE6 50%, #F5F2ED 75%) !important;
   background-size: 200% 100% !important;
   animation: shimmerAnim 1.6s infinite !important;
 }
 
 @keyframes pulseDot {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(0.85);
-  }
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
 }
 
 .pulsing-dot {

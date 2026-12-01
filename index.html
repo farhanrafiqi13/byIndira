@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#F9F8F6" />
+  <meta name="theme-color" content="#FBF9F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Farhan & Indira" />
@@ -17,7 +17,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- GOOGLE APPS SCRIPT ENDPOINT (BUILT-IN) -->
   <script>
@@ -48,20 +48,24 @@
             sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
           },
           colors: {
-            alabaster: '#F9F8F6',
-            stone: '#F3F1EC',
-            charcoal: '#1C1917',
-            slatewarm: '#57534E',
-            stonegray: '#78716C',
+            alabaster: '#FBF9F6',
+            espresso: '#2C2A29',
+            stonegray: '#5E5852',
             sage: {
-              DEFAULT: '#2C4237',
-              hover: '#21332A',
-              tint: '#ECF3EF',
-              border: '#C6DDD0',
-              text: '#244233'
+              DEFAULT: '#3F5940',
+              hover: '#314732',
+              tint: '#EEF3EE',
+              kpi: '#F0F4F0',
+              light: '#B8C9B6'
             },
-            champagne: '#9A7B4F',
-            hairline: '#EAE6DF'
+            blush: {
+              DEFAULT: '#FAF2F0',
+              border: '#EFE2DE',
+              terracotta: '#C2766E'
+            },
+            ochre: '#C89B4B',
+            dustyblue: '#567894',
+            hairline: '#EAE5DF'
           }
         }
       }
@@ -69,24 +73,24 @@
   </script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="./styles.css?v=3.0-editorial" />
+  <link rel="stylesheet" href="./styles.css?v=3.1-botanical" />
 </head>
-<body class="min-h-screen antialiased bg-[#F9F8F6] text-[#1C1917] selection:bg-[#ECF3EF] selection:text-[#244233]">
+<body class="min-h-screen antialiased bg-[#FBF9F6] text-[#2C2A29] selection:bg-[#EEF3EE] selection:text-[#2C2A29]">
 
-  <!-- ==================== EDITORIAL SPLASH SCREEN ==================== -->
-  <div id="splash-screen" class="splash-overlay fixed inset-0 z-[99999] bg-[#F9F8F6] flex flex-col items-center justify-center p-6 select-none transition-opacity duration-300 ease-out" style="padding-top: max(1.5rem, env(safe-area-inset-top, 0px)); padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));">
+  <!-- ==================== EDITORIAL BOTANICAL SPLASH SCREEN ==================== -->
+  <div id="splash-screen" class="splash-overlay fixed inset-0 z-[99999] bg-[#FBF9F6] flex flex-col items-center justify-center p-6 select-none transition-opacity duration-300 ease-out" style="padding-top: max(1.5rem, env(safe-area-inset-top, 0px)); padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));">
     <div class="relative flex flex-col items-center max-w-xs w-full text-center space-y-6">
-      <div class="w-16 h-16 rounded-full bg-[#FFFFFF] border border-[#EAE6DF] shadow-[0_2px_10px_rgba(28,25,23,0.03)] flex items-center justify-center">
-        <span class="font-editorial text-2xl font-medium text-[#1C1917]">F<span class="italic text-[#9A7B4F]">&amp;</span>I</span>
+      <div class="w-16 h-16 rounded-full bg-[#FFFFFF] border border-[#EAE5DF] shadow-[0_2px_12px_rgba(44,42,41,0.04)] flex items-center justify-center">
+        <span class="font-editorial text-2xl font-medium text-[#2C2A29]">F<span class="italic text-[#3F5940]">&amp;</span>I</span>
       </div>
-
-      <div class="w-40 space-y-3">
-        <div class="w-full h-[1.5px] bg-[#EAE6DF] rounded-full overflow-hidden relative">
-          <div id="splashProgressBar" class="h-full bg-[#2C4237] rounded-full transition-all duration-300 ease-out" style="width: 45%;"></div>
-        </div>
-        <p id="splashStatusText" class="text-[11px] font-medium text-[#78716C] tracking-[0.2em] uppercase">
-          Memuat Perencanaan
+      <div class="space-y-1">
+        <p class="font-editorial italic text-lg text-[#2C2A29]">Farhan &amp; Indira</p>
+        <p id="splashStatusText" class="text-[11px] font-medium text-[#5E5852] tracking-[0.18em] uppercase">
+          Memuat Dashboard
         </p>
+      </div>
+      <div class="w-40 h-[1.5px] bg-[#EAE5DF] rounded-full overflow-hidden relative">
+        <div id="splashProgressBar" class="h-full bg-[#3F5940] rounded-full transition-all duration-300 ease-out" style="width: 45%;"></div>
       </div>
     </div>
   </div>
@@ -125,549 +129,644 @@
           el.style.setProperty('pointer-events', 'none', 'important');
         }
       }
-    }, 2000);
+    }, 2500);
   </script>
 
-  <!-- ==================== STICKY TOP HEADER ==================== -->
-  <header class="sticky top-0 z-30 bg-[#F9F8F6]/90 border-b border-[#EAE6DF] px-4 py-2.5 backdrop-blur-md">
-    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2.5">
-      <!-- Left: Brand Monogram + Compact Status -->
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-full bg-[#FFFFFF] border border-[#EAE6DF] flex items-center justify-center shrink-0 shadow-[0_1px_4px_rgba(28,25,23,0.04)]">
-          <span class="font-editorial text-sm font-semibold tracking-tight text-[#1C1917]">F<span class="italic text-[#9A7B4F]">&amp;</span>I</span>
-        </div>
+  <!-- ==================== DESKTOP FIXED SIDEBAR (lg+) ==================== -->
+  <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 bg-[#FFFFFF] border-r border-[#EAE5DF] z-30">
+    <!-- Couple Header -->
+    <div class="p-6 border-b border-[#EAE5DF]">
+      <div class="flex items-start justify-between gap-2">
         <div class="min-w-0">
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 id="headerCoupleTitle" class="text-xs sm:text-sm font-semibold text-[#1C1917] tracking-tight truncate">
-              FARHAN &amp; INDIRA
-            </h1>
-            <span id="roleBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#FBF5EB] text-[#8A5A19] border border-[#EBD9BC]">
-              Mode Panitia
-            </span>
-          </div>
-          <p class="text-[11px] text-[#78716C] font-tabular truncate">
-            <span id="headerWeddingDateText">Minggu, 27 Juni 2027</span>
-          </p>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5E5852]">Wedding Planner</p>
+          <h1 id="sidebarCoupleTitle" class="font-editorial italic text-2xl font-medium text-[#2C2A29] mt-1 leading-tight">
+            Farhan &amp; Indira
+          </h1>
+          <p id="sidebarWeddingDateText" class="text-xs text-[#5E5852] mt-1 font-tabular">Minggu, 27 Juni 2027</p>
         </div>
-      </div>
-
-      <!-- Right: Minimal Pills -->
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" id="btnSwitchRole" class="relative z-50 pointer-events-auto cursor-pointer min-h-[44px] px-3 py-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#EFECE6] text-[#57534E] border border-[#EAE6DF] text-xs font-medium flex items-center gap-1.5 transition active:scale-95" title="Otorisasi Akses">
-          <i data-lucide="shield" stroke-width="1.5" class="w-4 h-4 text-[#9A7B4F]"></i>
-          <span id="btnSwitchRoleLabel" class="hidden sm:inline text-xs">Akses</span>
-        </button>
-
-        <button type="button" id="btnSyncSheets" class="min-h-[44px] px-3 py-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#EFECE6] text-[#57534E] border border-[#EAE6DF] text-xs font-medium flex items-center gap-1.5 transition active:scale-95" title="Sinkronisasi Basis Data">
-          <span class="status-dot status-confirmed pulsing-dot"></span>
-          <i data-lucide="refresh-cw" stroke-width="1.5" class="w-4 h-4 text-[#2C4237]" id="syncSpinner"></i>
-          <span class="hidden sm:inline text-xs font-medium text-[#57534E]">Tersinkron</span>
-        </button>
-
-        <button type="button" id="btnOpenSetup" class="min-h-[44px] px-3 py-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#EFECE6] text-[#57534E] border border-[#EAE6DF] text-xs font-medium flex items-center gap-1.5 transition active:scale-95" title="Pengaturan">
-          <i data-lucide="sliders-horizontal" stroke-width="1.5" class="w-4 h-4 text-[#78716C]" id="btnSetupIcon"></i>
-          <span id="btnSetupLabel" class="hidden sm:inline text-xs">Pengaturan</span>
+        <button type="button" id="btnEditCoupleNamesDesktop" class="min-h-[44px] min-w-[44px] rounded-full bg-[#F5F2ED] hover:bg-[#EFECE6] text-[#5E5852] flex items-center justify-center transition shrink-0" title="Ubah Nama Mempelai">
+          <i data-lucide="edit-3" stroke-width="1.5" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
+
+    <!-- Vertical 6-Module Navigation -->
+    <nav aria-label="Navigasi Utama Desktop" class="flex-1 p-4 space-y-1.5 overflow-y-auto">
+      <button type="button" data-nav="overview" class="nav-module-btn w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-3 transition bg-[#EEF3EE] text-[#2C2A29] border border-[#D4E0D4]">
+        <i data-lucide="layout-dashboard" stroke-width="1.5" class="w-4 h-4 text-[#3F5940] shrink-0"></i>
+        <span>Overview</span>
+      </button>
+      <button type="button" data-nav="anggaran" class="nav-module-btn w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs font-medium flex items-center gap-3 transition text-[#5E5852] hover:bg-[#F5F2ED] border border-transparent">
+        <i data-lucide="wallet" stroke-width="1.5" class="w-4 h-4 shrink-0"></i>
+        <span>Anggaran</span>
+      </button>
+      <button type="button" data-nav="mahar" class="nav-module-btn w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs font-medium flex items-center gap-3 transition text-[#5E5852] hover:bg-[#F5F2ED] border border-transparent">
+        <i data-lucide="gem" stroke-width="1.5" class="w-4 h-4 shrink-0"></i>
+        <span>Mahar</span>
+      </button>
+      <button type="button" data-nav="tamu" class="nav-module-btn w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs font-medium flex items-center gap-3 transition text-[#5E5852] hover:bg-[#F5F2ED] border border-transparent">
+        <i data-lucide="users" stroke-width="1.5" class="w-4 h-4 shrink-0"></i>
+        <span>Daftar Tamu</span>
+      </button>
+      <button type="button" data-nav="vendor" class="nav-module-btn w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs font-medium flex items-center gap-3 transition text-[#5E5852] hover:bg-[#F5F2ED] border border-transparent">
+        <i data-lucide="building-2" stroke-width="1.5" class="w-4 h-4 shrink-0"></i>
+        <span>Vendor</span>
+      </button>
+      <button type="button" data-nav="rundown" class="nav-module-btn w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs font-medium flex items-center gap-3 transition text-[#5E5852] hover:bg-[#F5F2ED] border border-transparent">
+        <i data-lucide="calendar-clock" stroke-width="1.5" class="w-4 h-4 shrink-0"></i>
+        <span>Rundown</span>
+      </button>
+    </nav>
+
+    <!-- Soft Blush Countdown Widget & Utilities -->
+    <div class="p-4 space-y-3 border-t border-[#EAE5DF]">
+      <div class="rounded-2xl bg-[#FAF2F0] border border-[#EFE2DE] p-4 text-center space-y-1">
+        <p id="desktopCountdownDays" class="font-editorial text-4xl font-semibold text-[#2C2A29] font-tabular leading-none">208</p>
+        <p class="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#5E5852]">Hari Menuju Acara</p>
+        <p id="sidebarVenueText" class="text-[11px] text-[#5E5852] pt-1">Venue Intimate</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="btnSyncSheetsDesktop" class="min-h-[44px] px-3 py-2 rounded-xl bg-[#F5F2ED] hover:bg-[#EFECE6] border border-[#EAE5DF] text-xs font-medium text-[#2C2A29] flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="refresh-cw" stroke-width="1.5" class="w-3.5 h-3.5 text-[#3F5940]" id="syncSpinnerDesktop"></i>
+          <span>Sinkron</span>
+        </button>
+        <button type="button" id="btnSwitchRoleDesktop" class="min-h-[44px] px-3 py-2 rounded-xl bg-[#F5F2ED] hover:bg-[#EFECE6] border border-[#EAE5DF] text-xs font-medium text-[#2C2A29] flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="shield" stroke-width="1.5" class="w-3.5 h-3.5 text-[#C89B4B]"></i>
+          <span id="sidebarRoleBtnText">Mode</span>
+        </button>
+      </div>
+
+      <button type="button" data-nav="setup" class="nav-module-btn w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#F5F2ED] border border-[#EAE5DF] text-xs font-medium text-[#5E5852] flex items-center justify-center gap-2 transition">
+        <i data-lucide="sliders-horizontal" stroke-width="1.5" class="w-3.5 h-3.5"></i>
+        <span>Pengaturan &amp; Master</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== MOBILE HEADER & HORIZONTAL PILLS (< lg) ==================== -->
+  <header class="lg:hidden sticky top-0 z-30 bg-[#FFFFFF]/95 border-b border-[#EAE5DF] backdrop-blur-md" style="padding-top: env(safe-area-inset-top, 0px);">
+    <div class="px-4 py-2.5 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h1 id="headerCoupleTitle" class="font-editorial italic text-lg font-medium text-[#2C2A29] truncate">
+            Farhan &amp; Indira
+          </h1>
+          <span id="roleBadgeMobile" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#FAF2F0] text-[#7D5112] border border-[#EFE2DE] shrink-0">
+            Panitia
+          </span>
+        </div>
+        <p id="headerWeddingDateText" class="text-[11px] text-[#5E5852] font-tabular truncate">Minggu, 27 Juni 2027</p>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" id="btnSyncSheets" class="min-h-[44px] min-w-[44px] px-2.5 py-1.5 rounded-full bg-[#F5F2ED] hover:bg-[#EFECE6] border border-[#EAE5DF] text-xs font-medium text-[#2C2A29] flex items-center justify-center gap-1.5 transition" title="Sinkronisasi">
+          <span class="status-dot status-confirmed pulsing-dot"></span>
+          <i data-lucide="refresh-cw" stroke-width="1.5" class="w-4 h-4 text-[#3F5940]" id="syncSpinner"></i>
+        </button>
+
+        <button type="button" id="btnSwitchRole" class="relative z-50 pointer-events-auto cursor-pointer min-h-[44px] px-3 py-1.5 rounded-full bg-[#F5F2ED] hover:bg-[#EFECE6] border border-[#EAE5DF] text-xs font-medium text-[#2C2A29] flex items-center gap-1.5 transition">
+          <i data-lucide="shield" stroke-width="1.5" class="w-4 h-4 text-[#C89B4B]"></i>
+          <span id="btnSwitchRoleLabel" class="text-[11px]">Akses</span>
+        </button>
+
+        <button type="button" id="btnOpenSetup" class="min-h-[44px] min-w-[44px] p-2 rounded-full bg-[#F5F2ED] hover:bg-[#EFECE6] border border-[#EAE5DF] text-[#5E5852] flex items-center justify-center transition" title="Pengaturan">
+          <i data-lucide="sliders-horizontal" stroke-width="1.5" class="w-4 h-4" id="btnSetupIcon"></i>
+          <span id="btnSetupLabel" class="sr-only">Pengaturan</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Horizontal 6-Module Pill Nav -->
+    <nav aria-label="Navigasi Modul Mobile" class="px-4 pb-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <button type="button" data-nav="overview" class="nav-module-btn shrink-0 min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold bg-[#EEF3EE] text-[#2C2A29] border border-[#D4E0D4] transition">Overview</button>
+      <button type="button" data-nav="anggaran" class="nav-module-btn shrink-0 min-h-[44px] px-4 py-2 rounded-full text-xs font-medium bg-[#FFFFFF] text-[#5E5852] border border-[#EAE5DF] transition">Anggaran</button>
+      <button type="button" data-nav="mahar" class="nav-module-btn shrink-0 min-h-[44px] px-4 py-2 rounded-full text-xs font-medium bg-[#FFFFFF] text-[#5E5852] border border-[#EAE5DF] transition">Mahar</button>
+      <button type="button" data-nav="tamu" class="nav-module-btn shrink-0 min-h-[44px] px-4 py-2 rounded-full text-xs font-medium bg-[#FFFFFF] text-[#5E5852] border border-[#EAE5DF] transition">Daftar Tamu</button>
+      <button type="button" data-nav="vendor" class="nav-module-btn shrink-0 min-h-[44px] px-4 py-2 rounded-full text-xs font-medium bg-[#FFFFFF] text-[#5E5852] border border-[#EAE5DF] transition">Vendor</button>
+      <button type="button" data-nav="rundown" class="nav-module-btn shrink-0 min-h-[44px] px-4 py-2 rounded-full text-xs font-medium bg-[#FFFFFF] text-[#5E5852] border border-[#EAE5DF] transition">Rundown</button>
+    </nav>
   </header>
 
-  <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="max-w-3xl mx-auto px-4 pt-5" style="padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px));">
+  <!-- ==================== MAIN WORKSPACE (DUAL-PLATFORM) ==================== -->
+  <div class="lg:pl-64 min-h-screen flex flex-col overflow-x-hidden">
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 lg:pt-8 space-y-6" style="padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));">
 
-    <!-- ==================== TAB 1: MASTER DASHBOARD ==================== -->
-    <section id="tab-master" class="space-y-5">
-      <!-- HERO CARD EDITORIAL -->
-      <div class="editorial-card bg-[#FFFFFF] rounded-2xl p-5 sm:p-7 border border-[#EAE6DF] shadow-[0_2px_10px_rgba(28,25,23,0.03)] space-y-5">
-        <div class="flex items-center justify-between gap-2.5 flex-wrap">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3F1EC] border border-[#EAE6DF] text-[11px] font-medium tracking-wide uppercase text-[#57534E]">
-            Catatan Pernikahan
-          </span>
-          <span id="countdownBadge" class="countdown inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FBF5EB] text-[#8A5A19] border border-[#EBD9BC] font-tabular" data-countdown="true">213 Hari Menuju Acara</span>
-          <script>
-            (function() {
-              try {
-                const targetDate = new Date(2027, 5, 27).getTime();
-                const today = new Date().getTime();
-                const diffDays = Math.ceil((targetDate - today) / (1000 * 60 * 60 * 24));
-                const countdownElement = document.getElementById('countdownBadge');
-                if (countdownElement) {
-                  countdownElement.textContent = (diffDays > 0 ? diffDays : 0) + ' Hari Menuju Acara';
-                }
-              } catch(e) {}
-            })();
-          </script>
+      <!-- Mobile Blush Countdown Strip (< lg) -->
+      <div class="lg:hidden rounded-2xl bg-[#FAF2F0] border border-[#EFE2DE] px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-baseline gap-2">
+          <span id="mobileCountdownDays" class="font-editorial text-2xl font-semibold text-[#2C2A29] font-tabular">208</span>
+          <span class="text-[11px] font-semibold tracking-wider uppercase text-[#5E5852]">Hari Menuju Acara</span>
+        </div>
+        <span id="mobileVenueText" class="text-xs font-medium text-[#5E5852] truncate">Venue Intimate</span>
+      </div>
+
+      <!-- Desktop Top Bar Header (lg+) -->
+      <div class="hidden lg:flex items-center justify-between gap-4 pb-2 border-b border-[#EAE5DF]">
+        <div>
+          <h2 id="desktopPageTitle" class="font-editorial text-3xl font-medium text-[#2C2A29] tracking-tight">
+            Ringkasan Persiapan Pernikahan
+          </h2>
+          <div class="flex items-center gap-3 mt-1 text-xs text-[#5E5852]">
+            <span id="roleBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FAF2F0] text-[#7D5112] border border-[#EFE2DE]">
+              Mode Panitia
+            </span>
+            <span id="lastSyncedBadge" class="font-tabular">Tersinkronisasi</span>
+          </div>
         </div>
 
-        <div class="flex items-start justify-between gap-3 flex-wrap">
-          <div class="min-w-0 flex-1 space-y-3">
-            <div class="flex items-center gap-2.5 flex-wrap">
-              <h2 id="heroCoupleNames" class="font-editorial text-2xl sm:text-4xl font-medium tracking-tight text-[#1C1917] leading-tight">
-                Farhan Rafiqi <span class="italic font-normal text-[#9A7B4F]">&amp;</span> Indira Gusti
-              </h2>
-              <button type="button" id="btnEditCoupleNames" class="min-h-[44px] min-w-[44px] p-2 rounded-full bg-[#F3F1EC] hover:bg-[#EFECE6] text-[#57534E] border border-[#EAE6DF] transition active:scale-95 flex items-center justify-center shrink-0" title="Ubah Nama Mempelai">
-                <i data-lucide="edit-3" stroke-width="1.5" class="w-4 h-4"></i>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" id="btnDesktopUpdate" class="min-h-[44px] px-5 py-2.5 rounded-full bg-[#3F5940] hover:bg-[#314732] text-white text-xs font-semibold flex items-center gap-2 transition active:scale-95 shadow-xs">
+            <i data-lucide="plus" stroke-width="1.5" class="w-4 h-4"></i>
+            <span>Update Data</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hidden backwards-compat element hooks -->
+      <div class="hidden" aria-hidden="true">
+        <span id="heroCoupleNames"></span>
+        <span id="heroWeddingDateText"></span>
+        <span id="heroVenueText"></span>
+        <span id="heroTargetText"></span>
+        <span id="countdownBadge" class="countdown" data-countdown="true"></span>
+        <div id="committeePrivacyBanner"></div>
+        <div id="masterFinanceHero"></div>
+        <div id="masterChartsSection"></div>
+        <div id="masterModuleCardsGrid"></div>
+        <div id="floatingNavMenuPopup"></div>
+        <button type="button" id="btnToggleNavMenu"><i data-lucide="menu" id="iconToggleNavMenu"></i><span id="labelCurrentNavTab">Overview</span></button>
+        <button type="button" id="btnEditCoupleNames"></button>
+        <button type="button" id="btnUnlockHero"></button>
+      </div>
+
+      <!-- ==================== TAB 1: OVERVIEW DASHBOARD ==================== -->
+      <section id="tab-master" class="space-y-6">
+
+        <!-- BARIS 1: 4 KARTU KPI UTAMA -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <!-- KPI 1: Total Anggaran (#F0F4F0 Soft Sage) -->
+          <article class="rounded-2xl bg-[#F0F4F0] border border-[#DCE5DC] p-5 flex flex-col justify-between min-h-[136px] shadow-[0_2px_12px_rgba(44,42,41,0.03)]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#5E5852]">Total Anggaran</span>
+              <i data-lucide="landmark" stroke-width="1.5" class="w-4 h-4 text-[#3F5940]"></i>
+            </div>
+            <p id="kpiTotalPagu" class="font-editorial text-2xl sm:text-3xl font-semibold text-[#2C2A29] font-tabular mt-3">
+              Rp 140.051.211
+            </p>
+            <div class="mt-3 flex items-center justify-between gap-2">
+              <span id="kpiTotalPaguSub" class="text-xs text-[#5E5852]">Target 5 Pilar Utama</span>
+              <button type="button" id="btnInlineUnlockKpi" class="hidden min-h-[44px] px-3 py-1 rounded-full bg-[#3F5940] hover:bg-[#314732] text-white text-[11px] font-semibold transition">
+                Buka Akses Mempelai
+              </button>
+            </div>
+          </article>
+
+          <!-- KPI 2: Realisasi Terbayar (#FFFFFF) -->
+          <article class="rounded-2xl bg-[#FFFFFF] border border-[#EAE5DF] p-5 flex flex-col justify-between min-h-[136px] shadow-[0_2px_12px_rgba(44,42,41,0.03)]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#5E5852]">Realisasi Terbayar</span>
+              <span id="kpiSerapanPct" class="px-2.5 py-0.5 rounded-full bg-[#EEF3EE] text-[#2C432D] border border-[#C5D5C4] text-[11px] font-semibold font-tabular">22,2%</span>
+            </div>
+            <p id="kpiTotalRealisasi" class="font-editorial text-2xl sm:text-3xl font-semibold text-[#2C2A29] font-tabular mt-3">
+              Rp 31.087.301
+            </p>
+            <div class="mt-3 space-y-1.5">
+              <div class="w-full h-1 rounded-full bg-[#EAE5DF] overflow-hidden">
+                <div id="kpiRealisasiBar" class="h-full bg-[#3F5940] rounded-full transition-all duration-500" style="width: 22%;"></div>
+              </div>
+              <p class="text-xs text-[#5E5852]">Serapan Dana Aktual</p>
+            </div>
+          </article>
+
+          <!-- KPI 3: Sisa Anggaran (#FFFFFF) -->
+          <article class="rounded-2xl bg-[#FFFFFF] border border-[#EAE5DF] p-5 flex flex-col justify-between min-h-[136px] shadow-[0_2px_12px_rgba(44,42,41,0.03)]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#5E5852]">Sisa Anggaran</span>
+              <i data-lucide="wallet-cards" stroke-width="1.5" class="w-4 h-4 text-[#567894]"></i>
+            </div>
+            <p id="kpiSisaAnggaran" class="font-editorial text-2xl sm:text-3xl font-semibold text-[#2C2A29] font-tabular mt-3">
+              Rp 108.963.910
+            </p>
+            <p id="kpiSisaStatus" class="text-xs text-[#5E5852] mt-3">Komitmen Dana Tersedia</p>
+          </article>
+
+          <!-- KPI 4: Tamu Terkonfirmasi (#FAF2F0 Soft Blush) -->
+          <article class="rounded-2xl bg-[#FAF2F0] border border-[#EFE2DE] p-5 flex flex-col justify-between min-h-[136px] shadow-[0_2px_12px_rgba(44,42,41,0.03)]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#5E5852]">Tamu Terkonfirmasi</span>
+              <i data-lucide="user-check" stroke-width="1.5" class="w-4 h-4 text-[#C2766E]"></i>
+            </div>
+            <p id="kpiTamuHadir" class="font-editorial text-2xl sm:text-3xl font-semibold text-[#2C2A29] font-tabular mt-3">
+              11 / 500 Pax
+            </p>
+            <div class="mt-3 space-y-1.5">
+              <div class="w-full h-1 rounded-full bg-[#EFE2DE] overflow-hidden">
+                <div id="kpiTamuBar" class="h-full bg-[#C2766E] rounded-full transition-all duration-500" style="width: 10%;"></div>
+              </div>
+              <p id="kpiTamuRatio" class="text-xs text-[#5E5852] font-tabular">Rasio Undangan Terdaftar</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- BARIS 2: 3 KARTU VISUALISASI DONUT -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Donut 1: Anggaran per Kategori -->
+          <article class="editorial-card p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-editorial text-lg font-medium text-[#2C2A29]">Anggaran per Kategori</h3>
+              <i data-lucide="pie-chart" stroke-width="1.5" class="w-4 h-4 text-[#4F6B4E]"></i>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="relative w-32 h-32 shrink-0">
+                <canvas id="donutCategoryChart"></canvas>
+                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-2">
+                  <span id="donutCategoryCenterTop" class="text-[10px] font-medium uppercase tracking-wider text-[#5E5852]">Estimasi</span>
+                  <span id="donutCategoryCenterVal" class="font-editorial text-sm font-semibold text-[#2C2A29] font-tabular">Rp 140 jt</span>
+                </div>
+              </div>
+              <div id="donutCategoryLegend" class="flex-1 min-w-0 space-y-2 text-xs"></div>
+            </div>
+          </article>
+
+          <!-- Donut 2: Status RSVP Tamu -->
+          <article class="editorial-card p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-editorial text-lg font-medium text-[#2C2A29]">Status RSVP Tamu</h3>
+              <i data-lucide="users" stroke-width="1.5" class="w-4 h-4 text-[#C2766E]"></i>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="relative w-32 h-32 shrink-0">
+                <canvas id="donutRsvpChart"></canvas>
+                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-2">
+                  <span class="text-[10px] font-medium uppercase tracking-wider text-[#5E5852]">Hadir</span>
+                  <span id="donutRsvpCenterVal" class="font-editorial text-lg font-semibold text-[#2C2A29] font-tabular">0%</span>
+                </div>
+              </div>
+              <div id="donutRsvpLegend" class="flex-1 min-w-0 space-y-2 text-xs"></div>
+            </div>
+          </article>
+
+          <!-- Donut 3: Komposisi Mahar & Tamu -->
+          <article class="editorial-card p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 id="donutMaharTitle" class="font-editorial text-lg font-medium text-[#2C2A29]">Komposisi Mahar</h3>
+              <i data-lucide="gem" stroke-width="1.5" class="w-4 h-4 text-[#C89B4B]"></i>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="relative w-32 h-32 shrink-0">
+                <canvas id="donutMaharGroupChart"></canvas>
+                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-2">
+                  <span id="donutMaharCenterTop" class="text-[10px] font-medium uppercase tracking-wider text-[#5E5852]">Terkumpul</span>
+                  <span id="donutMaharCenterVal" class="font-editorial text-lg font-semibold text-[#2C2A29] font-tabular">0%</span>
+                </div>
+              </div>
+              <div id="donutMaharLegend" class="flex-1 min-w-0 space-y-2 text-xs"></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- BARIS 3: ANALISIS & AGENDA (65% / 35% DESKTOP, STACK MOBILE) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Kiri (65% / 8 cols): Estimasi vs Realisasi Grouped Vertical Bar Chart -->
+          <article class="lg:col-span-8 editorial-card p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-3 flex-wrap">
+              <h3 class="font-editorial text-xl font-medium text-[#2C2A29]">Estimasi vs Realisasi</h3>
+              <div class="flex items-center gap-4 text-xs text-[#5E5852]">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#B8C9B6]"></span>Estimasi</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#3F5940]"></span>Realisasi</span>
+              </div>
+            </div>
+
+            <div id="barChartLockNotice" class="hidden py-12 text-center space-y-3 bg-[#F5F2ED] rounded-2xl border border-[#EAE5DF]">
+              <p class="text-sm font-medium text-[#2C2A29]">Grafik Anggaran Terkunci (Mode Panitia)</p>
+              <button type="button" id="btnUnlockBarChart" class="min-h-[44px] px-4 py-2 rounded-full bg-[#3F5940] hover:bg-[#314732] text-white text-xs font-semibold transition">
+                Buka Akses Mempelai
               </button>
             </div>
 
-            <div class="flex items-center gap-2 flex-wrap text-xs text-[#57534E] font-tabular">
-              <span class="inline-flex items-center gap-1.5 bg-[#F9F8F6] px-3 py-1.5 rounded-full border border-[#EAE6DF]">
-                <i data-lucide="calendar" stroke-width="1.5" class="w-4 h-4 text-[#9A7B4F]"></i>
-                <strong id="heroWeddingDateText" class="font-medium text-[#1C1917]">Minggu, 27 Juni 2027</strong>
-              </span>
-              <span class="inline-flex items-center gap-1.5 bg-[#F9F8F6] px-3 py-1.5 rounded-full border border-[#EAE6DF]">
-                <i data-lucide="map-pin" stroke-width="1.5" class="w-4 h-4 text-[#9A7B4F]"></i>
-                <span id="heroVenueText">Venue Intimate</span>
-              </span>
-              <span class="hidden sm:inline-flex items-center gap-1.5 bg-[#F9F8F6] px-3 py-1.5 rounded-full border border-[#EAE6DF]">
-                <i data-lucide="target" stroke-width="1.5" class="w-4 h-4 text-[#9A7B4F]"></i>
-                <span id="heroTargetText">April 2027</span>
-              </span>
-            </div>
-          </div>
-
-          <span id="lastSyncedBadge" class="text-[11px] px-3 py-1 rounded-full bg-[#F3F1EC] text-[#78716C] border border-[#EAE6DF] font-tabular shrink-0">
-            Tersinkron
-          </span>
-        </div>
-
-        <!-- BENTO FINANCIAL METRICS (Visible in Couple Mode) -->
-        <div id="masterFinanceHero" class="hidden pt-5 border-t border-[#EAE6DF] grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="rounded-2xl bg-[#F9F8F6] border border-[#EAE6DF] p-4 flex flex-col justify-between">
-            <span class="text-[11px] font-medium uppercase tracking-wider text-[#78716C]">Pagu Total</span>
-            <p id="kpiTotalPagu" class="text-base sm:text-lg font-bold text-[#1C1917] font-tabular mt-1">Rp 143.557.516</p>
-          </div>
-
-          <div class="rounded-2xl bg-[#F9F8F6] border border-[#EAE6DF] p-4 flex flex-col justify-between">
-            <span class="text-[11px] font-medium uppercase tracking-wider text-[#78716C]">Realisasi</span>
-            <p id="kpiTotalRealisasi" class="text-base sm:text-lg font-bold text-[#2C4237] font-tabular mt-1">Rp 23.710.301</p>
-          </div>
-
-          <div class="rounded-2xl bg-[#F9F8F6] border border-[#EAE6DF] p-4 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <span class="text-[11px] font-medium uppercase tracking-wider text-[#78716C]">Serapan</span>
-              <p id="kpiSerapanPct" class="text-base sm:text-lg font-bold text-[#8A5A19] font-tabular mt-1">16,5%</p>
-            </div>
-            <div class="relative w-11 h-11 shrink-0 flex items-center justify-center">
-              <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
-                <path class="text-[#EAE6DF]" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
-                <path id="budgetProgressCircle" class="text-[#2C4237] transition-all duration-700 ease-out" stroke-dasharray="16.5, 100" stroke-width="3" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
-              </svg>
-              <div class="absolute inset-0 flex items-center justify-center">
-                <span id="budgetProgressPercent" class="text-[9px] font-bold text-[#1C1917] font-tabular">16%</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="rounded-2xl bg-[#ECF3EF] border border-[#C6DDD0] p-4 flex flex-col justify-between">
-            <span class="text-[11px] font-medium uppercase tracking-wider text-[#244233]">Sisa Anggaran</span>
-            <p id="kpiSisaAnggaran" class="text-base sm:text-lg font-bold text-[#244233] font-tabular mt-1">Rp 119.847.215</p>
-          </div>
-        </div>
-
-        <!-- Committee Privacy Lock Banner -->
-        <div id="committeePrivacyBanner" class="pt-5 border-t border-[#EAE6DF] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <span class="w-10 h-10 rounded-full bg-[#FBF5EB] border border-[#EBD9BC] flex items-center justify-center text-[#8A5A19] shrink-0">
-              <i data-lucide="lock" stroke-width="1.5" class="w-4 h-4"></i>
-            </span>
-            <p class="text-sm font-semibold text-[#1C1917]">Mode Panitia Aktif</p>
-          </div>
-          <button type="button" id="btnUnlockHero" class="relative z-50 pointer-events-auto cursor-pointer min-h-[44px] px-4 py-2.5 rounded-full bg-[#2C4237] hover:bg-[#21332A] text-white text-xs font-semibold flex items-center justify-center gap-2 transition active:scale-95 shrink-0">
-            <i data-lucide="key-round" stroke-width="1.5" class="w-4 h-4 text-white"></i>
-            <span>Otorisasi Akses Mempelai</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- SECTION: Rekapitulasi 6 Modul -->
-      <div class="bg-[#FFFFFF] rounded-2xl p-5 sm:p-6 border border-[#EAE6DF] shadow-[0_2px_10px_rgba(28,25,23,0.03)]">
-        <button type="button" id="btnToggleSectionModules" class="w-full min-h-[44px] py-1 flex items-center justify-between text-left group transition">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-[#2C4237] flex items-center justify-center shrink-0">
-              <i data-lucide="layout-grid" stroke-width="1.5" class="w-4 h-4"></i>
-            </div>
-            <h3 class="font-editorial text-lg font-medium text-[#1C1917] group-hover:text-[#2C4237] transition">Ringkasan Modul</h3>
-          </div>
-          <span id="badgeToggleModules" class="px-3 py-1 rounded-full text-[11px] font-medium bg-[#F3F1EC] text-[#57534E] border border-[#EAE6DF] flex items-center gap-1">
-            <span id="labelToggleSectionModules">Sembunyikan</span>
-            <i data-lucide="chevron-up" stroke-width="1.5" class="w-3.5 h-3.5" id="iconToggleSectionModules"></i>
-          </span>
-        </button>
-        <div id="wrapperSectionModules" class="mt-4 pt-4 border-t border-[#EAE6DF]">
-          <div id="masterModuleCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-        </div>
-      </div>
-
-      <!-- SECTION: Charts Row (Couple Only) -->
-      <div id="masterChartsSection" class="hidden space-y-4">
-        <div class="bg-[#FFFFFF] rounded-2xl p-5 sm:p-6 border border-[#EAE6DF] shadow-[0_2px_10px_rgba(28,25,23,0.03)]">
-          <button type="button" id="btnToggleSectionPaguChart" class="w-full min-h-[44px] py-1 flex items-center justify-between text-left group transition">
-            <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-xl bg-[#F3F1EC] text-[#2C4237] border border-[#EAE6DF] flex items-center justify-center shrink-0">
-                <i data-lucide="bar-chart-3" stroke-width="1.5" class="w-4 h-4"></i>
-              </div>
-              <h3 class="font-editorial text-lg font-medium text-[#1C1917] group-hover:text-[#2C4237] transition">Pagu vs Realisasi</h3>
-            </div>
-            <span id="badgeTogglePaguChart" class="px-3 py-1 rounded-full text-[11px] font-medium bg-[#F3F1EC] text-[#57534E] border border-[#EAE6DF] flex items-center gap-1">
-              <span id="labelToggleSectionPaguChart">Sembunyikan</span>
-              <i data-lucide="chevron-up" stroke-width="1.5" class="w-3.5 h-3.5" id="iconToggleSectionPaguChart"></i>
-            </span>
-          </button>
-          <div id="wrapperSectionPaguChart" class="mt-4 pt-4 border-t border-[#EAE6DF]">
-            <div class="relative h-56">
+            <div id="barChartCanvasWrap" class="relative h-64">
               <canvas id="budgetPillarChart"></canvas>
             </div>
-          </div>
-        </div>
+          </article>
 
-        <div class="bg-[#FFFFFF] rounded-2xl p-5 sm:p-6 border border-[#EAE6DF] shadow-[0_2px_10px_rgba(28,25,23,0.03)]">
-          <button type="button" id="btnToggleSectionShareChart" class="w-full min-h-[44px] py-1 flex items-center justify-between text-left group transition">
-            <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-xl bg-[#F3F1EC] text-[#9A7B4F] border border-[#EAE6DF] flex items-center justify-center shrink-0">
-                <i data-lucide="pie-chart" stroke-width="1.5" class="w-4 h-4"></i>
+          <!-- Kanan (35% / 4 cols): Agenda Terdekat & Pembayaran Vendor -->
+          <article class="lg:col-span-4 editorial-card p-5 sm:p-6 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-editorial text-xl font-medium text-[#2C2A29]">Agenda Terdekat</h3>
+                <button type="button" data-nav="rundown" class="min-h-[44px] px-2.5 text-xs font-semibold text-[#3F5940] hover:underline">Semua</button>
               </div>
-              <h3 class="font-editorial text-lg font-medium text-[#1C1917] group-hover:text-[#2C4237] transition">Distribusi Realisasi</h3>
+              <div id="overviewAgendaList" class="space-y-1.5"></div>
             </div>
-            <span id="badgeToggleShareChart" class="px-3 py-1 rounded-full text-[11px] font-medium bg-[#F3F1EC] text-[#57534E] border border-[#EAE6DF] flex items-center gap-1">
-              <span id="labelToggleSectionShareChart">Sembunyikan</span>
-              <i data-lucide="chevron-up" stroke-width="1.5" class="w-3.5 h-3.5" id="iconToggleSectionShareChart"></i>
-            </span>
+
+            <div class="pt-4 border-t border-[#EAE5DF] space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-editorial text-lg font-medium text-[#2C2A29]">Pembayaran Vendor</h4>
+                <button type="button" data-nav="vendor" class="min-h-[44px] px-2.5 text-xs font-semibold text-[#3F5940] hover:underline">Vendor</button>
+              </div>
+              <div id="overviewVendorDueList" class="space-y-2"></div>
+            </div>
+          </article>
+        </div>
+
+      </section>
+
+      <!-- ==================== TAB 2: ANGGARAN & MAHAR ==================== -->
+      <section id="tab-modules" class="hidden space-y-4">
+        <div id="anggaranSubmodBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" data-submod="tracker" id="btnSubmodTracker" class="submod-btn shrink-0 min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold bg-[#EEF3EE] text-[#2C2A29] border border-[#D4E0D4]">
+            Akad &amp; Resepsi
           </button>
-          <div id="wrapperSectionShareChart" class="mt-4 pt-4 border-t border-[#EAE6DF]">
-            <div class="relative h-56">
-              <canvas id="realisasiShareChart"></canvas>
+          <button type="button" data-submod="prewed" id="btnSubmodPrewed" class="submod-btn shrink-0 min-h-[44px] px-4 py-2 rounded-full text-xs font-medium bg-[#FFFFFF] text-[#5E5852] border border-[#EAE5DF] hover:bg-[#F5F2ED]">
+            Pre-Wedding
+          </button>
+          <button type="button" data-submod="seserahan" id="btnSubmodSeserahan" class="submod-btn shrink-0 min-h-[44px] px-4 py-2 rounded-full text-xs font-medium bg-[#FFFFFF] text-[#5E5852] border border-[#EAE5DF] hover:bg-[#F5F2ED]">
+            Seserahan
+          </button>
+          <button type="button" data-submod="mahar" id="btnSubmodMahar" class="submod-btn shrink-0 min-h-[44px] px-4 py-2 rounded-full text-xs font-medium bg-[#FFFFFF] text-[#5E5852] border border-[#EAE5DF] hover:bg-[#F5F2ED]">
+            Mahar
+          </button>
+        </div>
+
+        <div id="moduleFilterBar" class="editorial-card p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <i data-lucide="search" stroke-width="1.5" class="w-4 h-4 text-[#5E5852] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="moduleSearchInput" type="text" placeholder="Cari item atau PIC..." class="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl bg-[#F5F2ED] border border-[#EAE5DF] text-xs font-medium text-[#2C2A29]" />
             </div>
-            <div id="pillarConsolidationList" class="mt-4 space-y-1"></div>
+            <select id="moduleCategoryFilter" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F5F2ED] border border-[#EAE5DF] text-xs font-semibold text-[#2C2A29]">
+              <option value="all">Semua Kategori</option>
+            </select>
+            <select id="moduleStatusFilter" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F5F2ED] border border-[#EAE5DF] text-xs font-semibold text-[#2C2A29]">
+              <option value="all">Semua Status</option>
+            </select>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ==================== TAB 2: MODUL PERSIAPAN & BIAYA ==================== -->
-    <section id="tab-modules" class="hidden space-y-4">
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-        <button type="button" data-submod="tracker" id="btnSubmodTracker" class="submod-btn shrink-0 min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold bg-[#ECF3EF] text-[#244233] border border-[#C6DDD0]">
-          Akad &amp; Resepsi
-        </button>
-        <button type="button" data-submod="prewed" id="btnSubmodPrewed" class="submod-btn shrink-0 min-h-[44px] px-4 py-2 rounded-full text-xs font-medium bg-[#FFFFFF] text-[#57534E] border border-[#EAE6DF] hover:bg-[#EFECE6]">
-          Pre-Wedding
-        </button>
-        <button type="button" data-submod="seserahan" id="btnSubmodSeserahan" class="submod-btn shrink-0 min-h-[44px] px-4 py-2 rounded-full text-xs font-medium bg-[#FFFFFF] text-[#57534E] border border-[#EAE6DF] hover:bg-[#EFECE6]">
-          Seserahan
-        </button>
-        <button type="button" data-submod="mahar" id="btnSubmodMahar" class="submod-btn shrink-0 min-h-[44px] px-4 py-2 rounded-full text-xs font-medium bg-[#FFFFFF] text-[#57534E] border border-[#EAE6DF] hover:bg-[#EFECE6]">
-          Mahar
-        </button>
-      </div>
-
-      <div id="moduleFilterBar" class="bg-[#FFFFFF] rounded-2xl p-4 space-y-3 border border-[#EAE6DF] shadow-[0_2px_10px_rgba(28,25,23,0.03)]">
-        <div class="flex flex-col sm:flex-row gap-2.5">
-          <div class="relative flex-1">
-            <i data-lucide="search" stroke-width="1.5" class="w-4 h-4 text-[#78716C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input id="moduleSearchInput" type="text" placeholder="Cari item atau PIC..." class="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-medium text-[#1C1917] placeholder-[#78716C]" />
-          </div>
-          <select id="moduleCategoryFilter" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-semibold text-[#1C1917]">
-            <option value="all">Semua Kategori</option>
-          </select>
-          <select id="moduleStatusFilter" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-semibold text-[#1C1917]">
-            <option value="all">Semua Status</option>
-          </select>
-        </div>
-
-        <div class="pt-3 border-t border-[#EAE6DF] flex items-center justify-between gap-2 flex-wrap text-xs">
-          <div id="unusedItemsToggleBar" class="hidden flex items-center gap-2">
-            <span id="unusedItemsInfoText" class="text-[#78716C] font-medium font-tabular">16 item aktif</span>
-            <button type="button" id="btnToggleShowUnused" class="min-h-[44px] px-3.5 py-1.5 rounded-full bg-[#F3F1EC] hover:bg-[#EFECE6] text-[#57534E] font-medium border border-[#EAE6DF] transition">
-              Tidak Digunakan
+          <div class="pt-3 border-t border-[#EAE5DF] flex items-center justify-between gap-2 flex-wrap text-xs">
+            <div id="unusedItemsToggleBar" class="hidden flex items-center gap-2">
+              <span id="unusedItemsInfoText" class="text-[#5E5852] font-medium font-tabular">16 item aktif</span>
+              <button type="button" id="btnToggleShowUnused" class="min-h-[44px] px-3.5 py-1.5 rounded-full bg-[#F5F2ED] hover:bg-[#EFECE6] text-[#5E5852] font-medium border border-[#EAE5DF] transition">
+                Tidak Digunakan
+              </button>
+            </div>
+            <button type="button" id="btnAddNewModuleItem" class="ml-auto min-h-[44px] px-4 py-2 rounded-full bg-[#3F5940] hover:bg-[#314732] text-white font-semibold text-xs flex items-center gap-1.5 transition active:scale-95">
+              <i data-lucide="plus" stroke-width="1.5" class="w-4 h-4"></i>
+              <span id="btnAddNewModuleItemLabel">Item Baru</span>
             </button>
           </div>
-          <button type="button" id="btnAddNewModuleItem" class="ml-auto min-h-[44px] px-4 py-2 rounded-full bg-[#2C4237] hover:bg-[#21332A] text-white font-semibold text-xs flex items-center gap-1.5 transition active:scale-95">
-            <i data-lucide="plus" stroke-width="1.5" class="w-4 h-4"></i>
-            <span id="btnAddNewModuleItemLabel">Item Baru</span>
+        </div>
+
+        <div id="moduleItemsContainer" class="space-y-3"></div>
+      </section>
+
+      <!-- ==================== TAB 3: DAFTAR TAMU & KUA ==================== -->
+      <section id="tab-guests" class="hidden space-y-4">
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnSubTamu" class="min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold bg-[#EEF3EE] text-[#2C2A29] border border-[#D4E0D4]">
+            Daftar Tamu &amp; RSVP
+          </button>
+          <button type="button" id="btnSubAdminKua" class="min-h-[44px] px-4 py-2 rounded-full text-xs font-medium bg-[#FFFFFF] text-[#5E5852] border border-[#EAE5DF] hover:bg-[#F5F2ED]">
+            Berkas KUA &amp; Legal
           </button>
         </div>
-      </div>
 
-      <div id="moduleItemsContainer" class="space-y-3"></div>
-    </section>
+        <div id="subview-tamu" class="space-y-3.5">
+          <div class="editorial-card p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#5E5852]">Kuota &amp; Kehadiran</span>
+              <button type="button" id="btnOpenEditQuotaModal" class="min-h-[44px] px-3.5 py-1.5 rounded-full bg-[#F5F2ED] hover:bg-[#EFECE6] text-[#2C2A29] border border-[#EAE5DF] text-xs font-medium flex items-center gap-1.5 transition active:scale-95">
+                <i data-lucide="sliders-horizontal" stroke-width="1.5" class="w-4 h-4 text-[#5E5852]"></i>
+                <span>Atur Kuota</span>
+              </button>
+            </div>
 
-    <!-- ==================== TAB 3: TAMU & ADMINISTRASI KUA ==================== -->
-    <section id="tab-guests" class="hidden space-y-4">
-      <div class="flex items-center gap-2">
-        <button type="button" id="btnSubTamu" class="min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold bg-[#ECF3EF] text-[#244233] border border-[#C6DDD0]">
-          Daftar Tamu &amp; RSVP
-        </button>
-        <button type="button" id="btnSubAdminKua" class="min-h-[44px] px-4 py-2 rounded-full text-xs font-medium bg-[#FFFFFF] text-[#57534E] border border-[#EAE6DF] hover:bg-[#EFECE6]">
-          Berkas KUA &amp; Legal
-        </button>
-      </div>
+            <div class="flex items-center gap-3.5 bg-[#FAF2F0] p-3.5 rounded-2xl border border-[#EFE2DE]">
+              <div class="relative w-12 h-12 shrink-0 flex items-center justify-center">
+                <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                  <path class="text-[#EFE2DE]" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                  <path id="guestRsvpProgressCircle" class="text-[#C2766E] transition-all duration-700 ease-out" stroke-dasharray="0, 100" stroke-width="3" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <span id="guestRsvpPercent" class="text-[10px] font-bold text-[#2C2A29] font-tabular">0%</span>
+                </div>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold text-[#2C2A29]">Konfirmasi Kehadiran</span>
+                  <span id="guestSummaryPill" class="text-[11px] font-semibold text-[#2C2A29] font-tabular">0 / 0 Pax</span>
+                </div>
+                <div class="w-full h-1 rounded-full bg-[#EFE2DE] overflow-hidden mt-2">
+                  <div id="guestRsvpProgressBar" class="h-full bg-[#C2766E] rounded-full transition-all duration-700" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
 
-      <!-- Sub-view: TAMU -->
-      <div id="subview-tamu" class="space-y-3.5">
-        <div class="bg-[#FFFFFF] rounded-2xl p-5 space-y-4 border border-[#EAE6DF] shadow-[0_2px_10px_rgba(28,25,23,0.03)]">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div class="rounded-2xl bg-[#FBF9F6] border border-[#EAE5DF] p-3">
+                <span class="text-[11px] font-medium text-[#5E5852]">Terdaftar</span>
+                <p id="guestTotalPax" class="text-sm sm:text-base font-bold text-[#2C2A29] font-tabular mt-0.5">112 / 500 Pax</p>
+                <span id="guestTotalPct" class="text-[11px] text-[#5E5852] font-tabular">22.4%</span>
+              </div>
+              <div class="rounded-2xl bg-[#FBF9F6] border border-[#EAE5DF] p-3">
+                <span class="text-[11px] font-medium text-[#5E5852]">Pihak CPP</span>
+                <p id="guestCppPax" class="text-sm sm:text-base font-bold text-[#2C2A29] font-tabular mt-0.5">5 / 250 Pax</p>
+                <span id="guestCppRem" class="text-[11px] text-[#5E5852] font-tabular">Sisa: 245</span>
+              </div>
+              <div class="rounded-2xl bg-[#FBF9F6] border border-[#EAE5DF] p-3">
+                <span class="text-[11px] font-medium text-[#5E5852]">Pihak CPW</span>
+                <p id="guestCpwPax" class="text-sm sm:text-base font-bold text-[#2C2A29] font-tabular mt-0.5">107 / 250 Pax</p>
+                <span id="guestCpwRem" class="text-[11px] text-[#5E5852] font-tabular">Sisa: 143</span>
+              </div>
+              <div class="rounded-2xl bg-[#EEF3EE] border border-[#D4E0D4] p-3">
+                <span class="text-[11px] font-medium text-[#2C432D]">RSVP Hadir</span>
+                <p id="guestHadirPax" class="text-sm sm:text-base font-bold text-[#2C432D] font-tabular mt-0.5">11 Pax</p>
+                <span class="text-[11px] text-[#2C432D]">Terkonfirmasi</span>
+              </div>
+            </div>
+          </div>
+
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">Kuota &amp; Kehadiran</span>
-            <button type="button" id="btnOpenEditQuotaModal" class="min-h-[44px] px-3.5 py-1.5 rounded-full bg-[#F3F1EC] hover:bg-[#EFECE6] text-[#57534E] border border-[#EAE6DF] text-xs font-medium flex items-center gap-1.5 transition active:scale-95">
-              <i data-lucide="sliders-horizontal" stroke-width="1.5" class="w-4 h-4 text-[#78716C]"></i>
-              <span>Atur Kuota</span>
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <button type="button" data-guesttab="all" class="guest-tab-btn min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#EEF3EE] text-[#2C2A29] border border-[#D4E0D4]">Semua</button>
+              <button type="button" data-guesttab="CPP" class="guest-tab-btn min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#FFFFFF] text-[#5E5852] border border-[#EAE5DF] hover:bg-[#F5F2ED]">Pihak CPP</button>
+              <button type="button" data-guesttab="CPW" class="guest-tab-btn min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#FFFFFF] text-[#5E5852] border border-[#EAE5DF] hover:bg-[#F5F2ED]">Pihak CPW</button>
+            </div>
+            <button type="button" id="btnAddGuestSlot" class="min-h-[44px] px-4 py-2 rounded-full bg-[#3F5940] hover:bg-[#314732] text-white font-semibold text-xs flex items-center gap-1.5 transition active:scale-95">
+              <i data-lucide="user-plus" stroke-width="1.5" class="w-4 h-4"></i>
+              <span>Tamu Baru</span>
             </button>
           </div>
 
-          <div class="flex items-center gap-3.5 bg-[#F9F8F6] p-3.5 rounded-2xl border border-[#EAE6DF]">
-            <div class="relative w-12 h-12 shrink-0 flex items-center justify-center">
-              <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
-                <path class="text-[#EAE6DF]" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
-                <path id="guestRsvpProgressCircle" class="text-[#2C4237] transition-all duration-700 ease-out" stroke-dasharray="0, 100" stroke-width="3" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
-              </svg>
-              <div class="absolute inset-0 flex items-center justify-center">
-                <span id="guestRsvpPercent" class="text-[10px] font-bold text-[#1C1917] font-tabular">0%</span>
-              </div>
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-semibold text-[#1C1917]">Konfirmasi Kehadiran</span>
-                <span id="guestSummaryPill" class="text-[11px] font-semibold text-[#244233] font-tabular">0 / 0 Pax</span>
-              </div>
-              <div class="w-full h-1 rounded-full bg-[#EAE6DF] overflow-hidden mt-2">
-                <div id="guestRsvpProgressBar" class="h-full bg-[#2C4237] rounded-full transition-all duration-700" style="width: 0%"></div>
-              </div>
-            </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input id="guestSearchInput" type="text" placeholder="Cari nama tamu..." class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F5F2ED] border border-[#EAE5DF] text-xs font-medium text-[#2C2A29]" />
+            <select id="guestCategoryFilter" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F5F2ED] border border-[#EAE5DF] text-xs font-semibold text-[#2C2A29]">
+              <option value="all">Semua Circle</option>
+              <option value="👑 Keluarga Inti">Keluarga Inti</option>
+              <option value="Keluarga Besar">Keluarga Besar</option>
+              <option value="Rekan Kerja &amp; Kolega Kantor">Rekan Kerja &amp; Kolega Kantor</option>
+              <option value="Sahabat &amp; Teman Dekat">Sahabat &amp; Teman Dekat</option>
+              <option value="Teman Sekolah / Kuliah">Teman Sekolah / Kuliah</option>
+              <option value="Tetangga &amp; Lingkungan">Tetangga &amp; Lingkungan</option>
+              <option value="Komunitas &amp; Organisasi">Komunitas &amp; Organisasi</option>
+              <option value="Tamu VIP / Tokoh">Tamu VIP / Tokoh</option>
+              <option value="Kerabat">Kerabat</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+            <select id="guestRsvpFilter" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F5F2ED] border border-[#EAE5DF] text-xs font-semibold text-[#2C2A29]">
+              <option value="all">Semua Status RSVP</option>
+              <option value="Hadir">Hadir</option>
+              <option value="Ragu-ragu">Ragu-ragu</option>
+              <option value="Tidak Hadir">Tidak Hadir</option>
+              <option value="Belum Konfirmasi">Belum Konfirmasi</option>
+            </select>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div class="rounded-2xl bg-[#F9F8F6] border border-[#EAE6DF] p-3">
-              <span class="text-[11px] font-medium text-[#78716C]">Terdaftar</span>
-              <p id="guestTotalPax" class="text-sm sm:text-base font-bold text-[#1C1917] font-tabular mt-0.5">112 / 400 Pax</p>
-              <span id="guestTotalPct" class="text-[11px] text-[#57534E] font-tabular">28.0%</span>
-            </div>
-            <div class="rounded-2xl bg-[#F9F8F6] border border-[#EAE6DF] p-3">
-              <span class="text-[11px] font-medium text-[#78716C]">Pihak CPP</span>
-              <p id="guestCppPax" class="text-sm sm:text-base font-bold text-[#1C1917] font-tabular mt-0.5">5 / 200 Pax</p>
-              <span id="guestCppRem" class="text-[11px] text-[#78716C] font-tabular">Sisa: 195</span>
-            </div>
-            <div class="rounded-2xl bg-[#F9F8F6] border border-[#EAE6DF] p-3">
-              <span class="text-[11px] font-medium text-[#78716C]">Pihak CPW</span>
-              <p id="guestCpwPax" class="text-sm sm:text-base font-bold text-[#1C1917] font-tabular mt-0.5">107 / 200 Pax</p>
-              <span id="guestCpwRem" class="text-[11px] text-[#78716C] font-tabular">Sisa: 93</span>
-            </div>
-            <div class="rounded-2xl bg-[#ECF3EF] border border-[#C6DDD0] p-3">
-              <span class="text-[11px] font-medium text-[#244233]">RSVP Hadir</span>
-              <p id="guestHadirPax" class="text-sm sm:text-base font-bold text-[#244233] font-tabular mt-0.5">11 Pax</p>
-              <span class="text-[11px] text-[#244233]">Terkonfirmasi</span>
-            </div>
-          </div>
+          <div id="guestListContainer" class="space-y-3"></div>
         </div>
 
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-            <button type="button" data-guesttab="all" class="guest-tab-btn min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#ECF3EF] text-[#244233] border border-[#C6DDD0]">Semua</button>
-            <button type="button" data-guesttab="CPP" class="guest-tab-btn min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#FFFFFF] text-[#57534E] border border-[#EAE6DF] hover:bg-[#EFECE6]">Pihak CPP</button>
-            <button type="button" data-guesttab="CPW" class="guest-tab-btn min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#FFFFFF] text-[#57534E] border border-[#EAE6DF] hover:bg-[#EFECE6]">Pihak CPW</button>
+        <div id="subview-adminkua" class="hidden space-y-3.5">
+          <div class="editorial-card p-5 flex items-center justify-between flex-wrap gap-2">
+            <h3 class="font-editorial text-lg font-medium text-[#2C2A29]">Berkas KUA</h3>
+            <span id="kuaProgressBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-[#FBF5EB] text-[#7D5112] border border-[#EBD9BC] font-tabular">
+              0 / 48 Berkas
+            </span>
           </div>
-          <button type="button" id="btnAddGuestSlot" class="min-h-[44px] px-4 py-2 rounded-full bg-[#2C4237] hover:bg-[#21332A] text-white font-semibold text-xs flex items-center gap-1.5 transition active:scale-95">
-            <i data-lucide="user-plus" stroke-width="1.5" class="w-4 h-4"></i>
-            <span>Tamu Baru</span>
+          <div id="adminKuaContainer" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: VENDOR & RUNDOWN ==================== -->
+      <section id="tab-vendors" class="hidden space-y-4">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" id="btnSubRundown" class="px-4 py-2 rounded-full min-h-[44px] text-xs font-semibold bg-[#EEF3EE] text-[#2C2A29] border border-[#D4E0D4]">
+            Rundown
+          </button>
+          <button type="button" id="btnSubVendors" class="px-4 py-2 rounded-full min-h-[44px] text-xs font-medium bg-[#FFFFFF] text-[#5E5852] border border-[#EAE5DF] hover:bg-[#F5F2ED]">
+            Vendor
+          </button>
+          <button type="button" id="btnSubTimeline" class="px-4 py-2 rounded-full min-h-[44px] text-xs font-medium bg-[#FFFFFF] text-[#5E5852] border border-[#EAE5DF] hover:bg-[#F5F2ED]">
+            Timeline Persiapan
           </button>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <input id="guestSearchInput" type="text" placeholder="Cari nama tamu..." class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-medium text-[#1C1917] placeholder-[#78716C]" />
-          <select id="guestCategoryFilter" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-semibold text-[#1C1917]">
-            <option value="all">Semua Circle</option>
-            <option value="👑 Keluarga Inti">Keluarga Inti</option>
-            <option value="Keluarga Besar">Keluarga Besar</option>
-            <option value="Rekan Kerja &amp; Kolega Kantor">Rekan Kerja &amp; Kolega Kantor</option>
-            <option value="Sahabat &amp; Teman Dekat">Sahabat &amp; Teman Dekat</option>
-            <option value="Teman Sekolah / Kuliah">Teman Sekolah / Kuliah</option>
-            <option value="Tetangga &amp; Lingkungan">Tetangga &amp; Lingkungan</option>
-            <option value="Komunitas &amp; Organisasi">Komunitas &amp; Organisasi</option>
-            <option value="Tamu VIP / Tokoh">Tamu VIP / Tokoh</option>
-            <option value="Kerabat">Kerabat</option>
-            <option value="Lainnya">Lainnya</option>
-          </select>
-          <select id="guestRsvpFilter" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-semibold text-[#1C1917]">
-            <option value="all">Semua Status RSVP</option>
-            <option value="Hadir">Hadir</option>
-            <option value="Ragu-ragu">Ragu-ragu</option>
-            <option value="Tidak Hadir">Tidak Hadir</option>
-            <option value="Belum Konfirmasi">Belum Konfirmasi</option>
-          </select>
-        </div>
-
-        <div id="guestListContainer" class="space-y-3"></div>
-      </div>
-
-      <!-- Sub-view: ADMINISTRASI KUA -->
-      <div id="subview-adminkua" class="hidden space-y-3.5">
-        <div class="bg-[#FFFFFF] rounded-2xl p-5 flex items-center justify-between flex-wrap gap-2 border border-[#EAE6DF] shadow-[0_2px_10px_rgba(28,25,23,0.03)]">
-          <h3 class="font-editorial text-lg font-medium text-[#1C1917]">Berkas KUA</h3>
-          <span id="kuaProgressBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-[#FBF5EB] text-[#8A5A19] border border-[#EBD9BC] font-tabular">
-            0 / 48 Berkas
-          </span>
-        </div>
-        <div id="adminKuaContainer" class="space-y-3"></div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 4: VENDOR & RUNDOWN HARI H ==================== -->
-    <section id="tab-vendors" class="hidden space-y-4">
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-        <button type="button" id="btnSubRundown" class="px-4 py-2 rounded-full min-h-[44px] text-xs font-semibold bg-[#ECF3EF] text-[#244233] border border-[#C6DDD0]">
-          Rundown
-        </button>
-        <button type="button" id="btnSubVendors" class="px-4 py-2 rounded-full min-h-[44px] text-xs font-medium bg-[#FFFFFF] text-[#57534E] border border-[#EAE6DF] hover:bg-[#EFECE6]">
-          Vendor
-        </button>
-        <button type="button" id="btnSubTimeline" class="px-4 py-2 rounded-full min-h-[44px] text-xs font-medium bg-[#FFFFFF] text-[#57534E] border border-[#EAE6DF] hover:bg-[#EFECE6]">
-          Timeline
-        </button>
-      </div>
-
-      <div id="rundownHeaderBar" class="flex items-center justify-between gap-2 flex-wrap mb-1">
-        <div>
-          <h3 class="font-editorial text-lg font-medium text-[#1C1917]">Rundown Acara</h3>
-          <p id="rundownDateVenueSubtitle" class="text-xs text-[#78716C] font-tabular">Minggu, 27 Juni 2027 &bull; Venue Intimate</p>
-        </div>
-        <button type="button" id="btnCopyWaRundown" class="min-h-[44px] px-4 py-2 rounded-full bg-[#FFFFFF] hover:bg-[#EFECE6] text-[#2C4237] border border-[#EAE6DF] text-xs font-semibold flex items-center gap-1.5 transition active:scale-95">
-          <i data-lucide="share-2" stroke-width="1.5" class="w-4 h-4 text-[#2C4237]"></i>
-          <span>Salin Format WA</span>
-        </button>
-      </div>
-      <div id="subview-rundown" class="space-y-3"></div>
-
-      <div id="subview-vendors" class="hidden space-y-3.5">
-        <div id="vendorSummaryBanner" class="bg-[#FFFFFF] rounded-2xl p-5 grid grid-cols-2 sm:grid-cols-4 gap-3 border border-[#EAE6DF] shadow-[0_2px_10px_rgba(28,25,23,0.03)]">
-          <div class="rounded-2xl bg-[#F9F8F6] border border-[#EAE6DF] p-3">
-            <span class="text-[11px] font-medium text-[#78716C]">Rekanan</span>
-            <p id="vendorCountText" class="text-sm sm:text-base font-bold text-[#1C1917] mt-0.5 font-tabular">14 Vendor</p>
+        <div id="rundownHeaderBar" class="flex items-center justify-between gap-2 flex-wrap mb-1">
+          <div>
+            <h3 class="font-editorial text-lg font-medium text-[#2C2A29]">Rundown Acara</h3>
+            <p id="rundownDateVenueSubtitle" class="text-xs text-[#5E5852] font-tabular">Minggu, 27 Juni 2027 &bull; Venue Intimate</p>
           </div>
-          <div class="rounded-2xl bg-[#FBF5EB] border border-[#EBD9BC] p-3">
-            <span class="text-[11px] font-medium text-[#8A5A19]">Status SPK</span>
-            <p id="vendorDealCount" class="text-sm sm:text-base font-bold text-[#8A5A19] mt-0.5 font-tabular">0 Deal</p>
-          </div>
-          <div id="vendorTotalContractCard" class="rounded-2xl bg-[#F9F8F6] border border-[#EAE6DF] p-3">
-            <span class="text-[11px] font-medium text-[#78716C]">Total Kontrak</span>
-            <p id="vendorTotalContract" class="text-sm sm:text-base font-bold text-[#1C1917] mt-0.5 font-tabular">Rp 80.000.000</p>
-          </div>
-          <div id="vendorRemainingCard" class="rounded-2xl bg-[#ECF3EF] border border-[#C6DDD0] p-3">
-            <span class="text-[11px] font-medium text-[#244233]">Sisa Pelunasan</span>
-            <p id="vendorTotalRemaining" class="text-sm sm:text-base font-bold text-[#244233] mt-0.5 font-tabular">Rp 80.000.000</p>
-          </div>
+          <button type="button" id="btnCopyWaRundown" class="min-h-[44px] px-4 py-2 rounded-full bg-[#FFFFFF] hover:bg-[#F5F2ED] text-[#3F5940] border border-[#EAE5DF] text-xs font-semibold flex items-center gap-1.5 transition active:scale-95">
+            <i data-lucide="share-2" stroke-width="1.5" class="w-4 h-4 text-[#3F5940]"></i>
+            <span>Salin Format WA</span>
+          </button>
         </div>
-        <div id="vendorListContainer" class="space-y-3"></div>
-      </div>
+        <div id="subview-rundown" class="space-y-3"></div>
 
-      <div id="subview-timeline" class="hidden space-y-3"></div>
-    </section>
-
-    <!-- ==================== TAB 5: INTEGRASI SHEETS & PENGATURAN ==================== -->
-    <section id="tab-setup" class="hidden space-y-4">
-      <div class="bg-[#FFFFFF] rounded-2xl p-5 sm:p-6 space-y-4 border border-[#EAE6DF] shadow-[0_2px_10px_rgba(28,25,23,0.03)]">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <h2 class="font-editorial text-xl font-medium text-[#1C1917]">Pengaturan Sinkronisasi</h2>
-          <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#ECF3EF] text-[#244233] border border-[#C6DDD0]">
-            Endpoint Aktif
-          </span>
+        <div id="subview-vendors" class="hidden space-y-3.5">
+          <div id="vendorSummaryBanner" class="editorial-card p-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="rounded-2xl bg-[#FBF9F6] border border-[#EAE5DF] p-3">
+              <span class="text-[11px] font-medium text-[#5E5852]">Rekanan</span>
+              <p id="vendorCountText" class="text-sm sm:text-base font-bold text-[#2C2A29] mt-0.5 font-tabular">14 Vendor</p>
+            </div>
+            <div class="rounded-2xl bg-[#FBF5EB] border border-[#EBD9BC] p-3">
+              <span class="text-[11px] font-medium text-[#7D5112]">Status SPK</span>
+              <p id="vendorDealCount" class="text-sm sm:text-base font-bold text-[#7D5112] mt-0.5 font-tabular">0 Deal</p>
+            </div>
+            <div id="vendorTotalContractCard" class="rounded-2xl bg-[#FBF9F6] border border-[#EAE5DF] p-3">
+              <span class="text-[11px] font-medium text-[#5E5852]">Total Kontrak</span>
+              <p id="vendorTotalContract" class="text-sm sm:text-base font-bold text-[#2C2A29] mt-0.5 font-tabular">Rp 80.000.000</p>
+            </div>
+            <div id="vendorRemainingCard" class="rounded-2xl bg-[#EEF3EE] border border-[#D4E0D4] p-3">
+              <span class="text-[11px] font-medium text-[#2C432D]">Sisa Pelunasan</span>
+              <p id="vendorTotalRemaining" class="text-sm sm:text-base font-bold text-[#2C432D] mt-0.5 font-tabular">Rp 80.000.000</p>
+            </div>
+          </div>
+          <div id="vendorListContainer" class="space-y-3"></div>
         </div>
 
-        <div class="space-y-3.5">
+        <div id="subview-timeline" class="hidden space-y-3"></div>
+      </section>
+
+      <!-- ==================== TAB 5: PENGATURAN ==================== -->
+      <section id="tab-setup" class="hidden space-y-4">
+        <div class="editorial-card p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h2 class="font-editorial text-xl font-medium text-[#2C2A29]">Pengaturan Sinkronisasi</h2>
+            <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#EEF3EE] text-[#2C432D] border border-[#C5D5C4]">
+              Endpoint Aktif
+            </span>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="cfgPinInput" class="block text-xs font-semibold text-[#57534E] mb-1.5">PIN Akses</label>
-              <input id="cfgPinInput" type="password" placeholder="Masukkan PIN Akses" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-medium text-[#1C1917]" />
+              <label for="cfgPinInput" class="block text-xs font-semibold text-[#5E5852] mb-1.5">PIN Akses</label>
+              <input id="cfgPinInput" type="password" placeholder="Masukkan PIN Akses" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F5F2ED] border border-[#EAE5DF] text-xs font-medium text-[#2C2A29]" />
             </div>
             <div class="flex items-end">
-              <button type="button" id="btnSaveSyncConfig" class="w-full min-h-[44px] py-2.5 px-4 rounded-full bg-[#2C4237] hover:bg-[#21332A] text-white font-semibold text-xs flex items-center justify-center transition active:scale-95">
+              <button type="button" id="btnSaveSyncConfig" class="w-full min-h-[44px] py-2.5 px-4 rounded-full bg-[#3F5940] hover:bg-[#314732] text-white font-semibold text-xs flex items-center justify-center transition active:scale-95">
                 Simpan &amp; Tarik Data
               </button>
             </div>
           </div>
-        </div>
 
-        <div class="pt-4 border-t border-[#EAE6DF] space-y-3">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">Jadwal &amp; Venue</span>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label for="cfgWeddingDateInput" class="block text-xs font-semibold text-[#57534E] mb-1.5">Tanggal Acara</label>
-              <input id="cfgWeddingDateInput" type="date" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-bold text-[#1C1917] font-tabular" />
-            </div>
-            <div>
-              <label for="cfgVenueInput" class="block text-xs font-semibold text-[#57534E] mb-1.5">Lokasi / Venue</label>
-              <input id="cfgVenueInput" type="text" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-semibold text-[#1C1917]" />
-            </div>
-            <div class="flex items-end">
-              <button type="button" id="btnSaveMasterMeta" class="w-full min-h-[44px] py-2 px-4 rounded-full bg-[#F3F1EC] hover:bg-[#EFECE6] text-[#1C1917] border border-[#EAE6DF] text-xs font-semibold flex items-center justify-center transition active:scale-95">
-                Simpan Jadwal
-              </button>
+          <div class="pt-4 border-t border-[#EAE5DF] space-y-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#5E5852]">Jadwal &amp; Venue</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="cfgWeddingDateInput" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Tanggal Acara</label>
+                <input id="cfgWeddingDateInput" type="date" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F5F2ED] border border-[#EAE5DF] text-xs font-bold text-[#2C2A29] font-tabular" />
+              </div>
+              <div>
+                <label for="cfgVenueInput" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Lokasi / Venue</label>
+                <input id="cfgVenueInput" type="text" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F5F2ED] border border-[#EAE5DF] text-xs font-semibold text-[#2C2A29]" />
+              </div>
+              <div class="flex items-end">
+                <button type="button" id="btnSaveMasterMeta" class="w-full min-h-[44px] py-2 px-4 rounded-full bg-[#F5F2ED] hover:bg-[#EFECE6] text-[#2C2A29] border border-[#EAE5DF] text-xs font-semibold flex items-center justify-center transition active:scale-95">
+                  Simpan Jadwal
+                </button>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="bg-[#FFFFFF] rounded-2xl p-5 sm:p-6 space-y-3 border border-[#EAE6DF] shadow-[0_2px_10px_rgba(28,25,23,0.03)]">
-        <h3 class="font-editorial text-lg font-medium text-[#1C1917]">Status Fitur</h3>
-        <div id="weddingTestingChecklist" class="space-y-2"></div>
-      </div>
-    </section>
+        <div class="editorial-card p-5 sm:p-6 space-y-3">
+          <h3 class="font-editorial text-lg font-medium text-[#2C2A29]">Status Fitur</h3>
+          <div id="weddingTestingChecklist" class="space-y-2"></div>
+        </div>
+      </section>
 
-  </main>
+    </main>
+  </div>
+
+  <!-- ==================== MOBILE FLOATING CTA (AUTO-HIDE) ==================== -->
+  <div class="lg:hidden floating-mobile-cta">
+    <button type="button" id="btnFabQuickAction" class="min-h-[48px] px-5 rounded-full bg-[#3F5940] hover:bg-[#314732] text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-[0_8px_24px_rgba(44,42,41,0.22)] transition active:scale-95" aria-label="Update Data">
+      <i data-lucide="plus" stroke-width="1.5" class="w-4 h-4 text-white"></i>
+      <span>Update Data</span>
+    </button>
+  </div>
 
   <!-- ==================== SMART IOS PWA INSTALL BANNER ==================== -->
-  <aside id="iosInstallBanner" class="hidden fixed left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-md z-[9998] transition-all duration-300 ease-out opacity-0 translate-y-4" style="bottom: calc(env(safe-area-inset-bottom, 0px) + 90px);" aria-label="Panduan Install iOS">
-    <div class="relative bg-[#FFFFFF] border border-[#EAE6DF] rounded-2xl p-4 shadow-[0_8px_30px_rgba(28,25,23,0.12)] flex items-start gap-3">
-      <div class="w-10 h-10 rounded-full bg-[#F3F1EC] border border-[#EAE6DF] flex items-center justify-center shrink-0">
-        <span class="font-editorial text-sm font-semibold text-[#1C1917]">F<span class="italic text-[#9A7B4F]">&amp;</span>I</span>
+  <aside id="iosInstallBanner" class="hidden fixed left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-md z-[9998] transition-all duration-300 ease-out opacity-0 translate-y-4" style="bottom: calc(env(safe-area-inset-bottom, 0px) + 84px);" aria-label="Panduan Install iOS">
+    <div class="relative bg-[#FFFFFF] border border-[#EAE5DF] rounded-2xl p-4 shadow-[0_8px_30px_rgba(44,42,41,0.12)] flex items-start gap-3">
+      <div class="w-10 h-10 rounded-full bg-[#EEF3EE] border border-[#D4E0D4] flex items-center justify-center shrink-0">
+        <span class="font-editorial text-sm font-semibold text-[#2C2A29]">F<span class="italic text-[#3F5940]">&amp;</span>I</span>
       </div>
       <div class="flex-1 min-w-0 pr-8">
-        <p class="text-xs font-semibold text-[#1C1917] mb-1">Pasang Aplikasi</p>
-        <p class="text-[11px] leading-relaxed text-[#57534E]">
-          Ketuk <strong class="text-[#1C1917]">Share</strong> lalu pilih <strong class="text-[#1C1917]">Add to Home Screen</strong>.
+        <p class="text-xs font-semibold text-[#2C2A29] mb-1">Pasang Aplikasi</p>
+        <p class="text-[11px] leading-relaxed text-[#5E5852]">
+          Ketuk <strong class="text-[#2C2A29]">Share</strong> lalu pilih <strong class="text-[#2C2A29]">Add to Home Screen</strong>.
         </p>
       </div>
-      <button type="button" id="btnCloseIosPrompt" class="absolute top-2.5 right-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-[#F3F1EC] hover:bg-[#EFECE6] text-[#57534E] transition" aria-label="Tutup panduan">
+      <button type="button" id="btnCloseIosPrompt" class="absolute top-2.5 right-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-[#F5F2ED] hover:bg-[#EFECE6] text-[#5E5852] transition" aria-label="Tutup panduan">
         <i data-lucide="x" stroke-width="1.5" class="w-4 h-4"></i>
       </button>
     </div>
   </aside>
 
-  <!-- ==================== FLOATING NAVIGATION DOCK ==================== -->
-  <div id="floatingNavMenuPopup" class="hidden"></div>
-  <button type="button" id="btnToggleNavMenu" class="hidden">
-    <i data-lucide="menu" stroke-width="1.5" id="iconToggleNavMenu"></i>
-    <span id="labelCurrentNavTab">Ringkas</span>
-  </button>
-
-  <nav class="floating-dock-nav">
-    <button type="button" data-tab="master" class="bottom-nav-btn pointer-events-auto cursor-pointer min-h-[44px] min-w-[44px] px-3 py-1.5 rounded-full text-xs font-semibold transition flex flex-col sm:flex-row items-center justify-center gap-1 text-[#2C4237] bg-[#ECF3EF] border border-[#C6DDD0] active:scale-95">
-      <i data-lucide="layout-grid" stroke-width="1.5" class="w-5 h-5"></i>
-      <span class="text-[11px]">Ringkas</span>
-    </button>
-    <button type="button" data-tab="modules" class="bottom-nav-btn pointer-events-auto cursor-pointer min-h-[44px] min-w-[44px] px-3 py-1.5 rounded-full text-xs font-medium transition flex flex-col sm:flex-row items-center justify-center gap-1 text-[#57534E] hover:text-[#1C1917] hover:bg-[#EFECE6] border border-transparent active:scale-95">
-      <i data-lucide="layers" stroke-width="1.5" class="w-5 h-5"></i>
-      <span class="text-[11px]">Persiapan</span>
-    </button>
-
-    <div class="px-0.5">
-      <button type="button" id="btnFabQuickAction" class="min-h-[44px] min-w-[44px] px-4 rounded-full bg-[#2C4237] hover:bg-[#21332A] text-white font-semibold flex items-center justify-center gap-1.5 transition active:scale-95" aria-label="Update Data">
-        <i data-lucide="plus" stroke-width="1.5" class="w-5 h-5 text-white"></i>
-        <span class="text-xs font-semibold text-white">Update</span>
-      </button>
-    </div>
-
-    <button type="button" data-tab="guests" class="bottom-nav-btn pointer-events-auto cursor-pointer min-h-[44px] min-w-[44px] px-3 py-1.5 rounded-full text-xs font-medium transition flex flex-col sm:flex-row items-center justify-center gap-1 text-[#57534E] hover:text-[#1C1917] hover:bg-[#EFECE6] border border-transparent active:scale-95">
-      <i data-lucide="users" stroke-width="1.5" class="w-5 h-5"></i>
-      <span class="text-[11px]">Tamu</span>
-    </button>
-    <button type="button" data-tab="vendors" class="bottom-nav-btn pointer-events-auto cursor-pointer min-h-[44px] min-w-[44px] px-3 py-1.5 rounded-full text-xs font-medium transition flex flex-col sm:flex-row items-center justify-center gap-1 text-[#57534E] hover:text-[#1C1917] hover:bg-[#EFECE6] border border-transparent active:scale-95">
-      <i data-lucide="calendar-clock" stroke-width="1.5" class="w-5 h-5"></i>
-      <span class="text-[11px]">Acara</span>
-    </button>
-  </nav>
-
-  <!-- ==================== MODAL UPDATE (2-STEP BOTTOM-SHEET POPUP) ==================== -->
+  <!-- ==================== MODAL UPDATE (2-STEP BOTTOM-SHEET) ==================== -->
   <div id="quickEditModal" class="hidden pointer-events-none fixed inset-0 z-50 items-end sm:items-center justify-center p-0 sm:p-4" style="display: none !important; pointer-events: none !important;">
-    <div class="bg-[#FFFFFF] border border-[#EAE6DF] w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-8 sm:pb-6 animate-slide-up max-h-[92vh] overflow-y-auto" style="padding-bottom: max(2rem, env(safe-area-inset-bottom, 24px)); margin-bottom: env(safe-area-inset-bottom, 0px);">
+    <div class="bg-[#FFFFFF] border border-[#EAE5DF] w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-8 sm:pb-6 animate-slide-up max-h-[92vh] overflow-y-auto" style="padding-bottom: max(2rem, env(safe-area-inset-bottom, 24px)); margin-bottom: env(safe-area-inset-bottom, 0px);">
 
       <div class="modal-drag-handle"></div>
 
@@ -675,57 +774,57 @@
       <div id="quickStep1Selection" class="space-y-4">
         <div class="flex items-center justify-between">
           <div>
-            <p class="text-[11px] font-medium uppercase tracking-wider text-[#9A7B4F]">Pembaruan Data</p>
-            <h3 class="font-editorial text-xl font-medium text-[#1C1917]">Pilih Aksi Update</h3>
+            <p class="text-[11px] font-medium uppercase tracking-wider text-[#5E5852]">Pembaruan Data</p>
+            <h3 class="font-editorial text-xl font-medium text-[#2C2A29]">Pilih Aksi Update</h3>
           </div>
-          <button type="button" id="btnCloseQuickStep1" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-[#F3F1EC] hover:bg-[#EFECE6] text-[#57534E] transition">
+          <button type="button" id="btnCloseQuickStep1" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-[#F5F2ED] hover:bg-[#EFECE6] text-[#5E5852] transition">
             <i data-lucide="x" stroke-width="1.5" class="w-5 h-5"></i>
           </button>
         </div>
 
         <div class="space-y-2.5">
-          <button type="button" data-actionchoice="item" class="action-card-btn w-full p-3.5 rounded-2xl bg-[#FFFFFF] hover:bg-[#EFECE6] border border-[#EAE6DF] transition flex items-center justify-between text-left group">
+          <button type="button" data-actionchoice="item" class="action-card-btn w-full p-3.5 rounded-2xl transition flex items-center justify-between text-left group">
             <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-xl bg-[#F3F1EC] text-[#2C4237] flex items-center justify-center shrink-0 border border-[#EAE6DF]">
+              <div class="w-10 h-10 rounded-xl bg-[#EEF3EE] text-[#3F5940] flex items-center justify-center shrink-0 border border-[#D4E0D4]">
                 <i data-lucide="receipt" stroke-width="1.5" class="w-4 h-4"></i>
               </div>
-              <h4 class="text-sm font-semibold text-[#1C1917] group-hover:text-[#2C4237] transition">Biaya &amp; Realisasi</h4>
+              <h4 class="text-sm font-semibold text-[#2C2A29] group-hover:text-[#3F5940] transition">Biaya &amp; Realisasi</h4>
             </div>
-            <i data-lucide="chevron-right" stroke-width="1.5" class="w-4 h-4 text-[#78716C] group-hover:text-[#2C4237] shrink-0"></i>
+            <i data-lucide="chevron-right" stroke-width="1.5" class="w-4 h-4 text-[#5E5852] group-hover:text-[#3F5940] shrink-0"></i>
           </button>
 
-          <button type="button" id="btnActionChoiceMahar" data-actionchoice="mahar" class="action-card-btn w-full p-3.5 rounded-2xl bg-[#FFFFFF] hover:bg-[#EFECE6] border border-[#EAE6DF] transition flex items-center justify-between text-left group">
+          <button type="button" id="btnActionChoiceMahar" data-actionchoice="mahar" class="action-card-btn w-full p-3.5 rounded-2xl transition flex items-center justify-between text-left group">
             <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-xl bg-[#F3F1EC] text-[#9A7B4F] flex items-center justify-center shrink-0 border border-[#EAE6DF]">
+              <div class="w-10 h-10 rounded-xl bg-[#FBF5EB] text-[#7D5112] flex items-center justify-center shrink-0 border border-[#EBD9BC]">
                 <i data-lucide="gem" stroke-width="1.5" class="w-4 h-4"></i>
               </div>
-              <h4 class="text-sm font-semibold text-[#1C1917] group-hover:text-[#2C4237] transition">Mahar &amp; Cicilan</h4>
+              <h4 class="text-sm font-semibold text-[#2C2A29] group-hover:text-[#3F5940] transition">Mahar &amp; Cicilan</h4>
             </div>
-            <i data-lucide="chevron-right" stroke-width="1.5" class="w-4 h-4 text-[#78716C] group-hover:text-[#2C4237] shrink-0"></i>
+            <i data-lucide="chevron-right" stroke-width="1.5" class="w-4 h-4 text-[#5E5852] group-hover:text-[#3F5940] shrink-0"></i>
           </button>
 
-          <button type="button" data-actionchoice="guest" class="action-card-btn w-full p-3.5 rounded-2xl bg-[#FFFFFF] hover:bg-[#EFECE6] border border-[#EAE6DF] transition flex items-center justify-between text-left group">
+          <button type="button" data-actionchoice="guest" class="action-card-btn w-full p-3.5 rounded-2xl transition flex items-center justify-between text-left group">
             <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-xl bg-[#F3F1EC] text-[#2C4237] flex items-center justify-center shrink-0 border border-[#EAE6DF]">
+              <div class="w-10 h-10 rounded-xl bg-[#FAF2F0] text-[#C2766E] flex items-center justify-center shrink-0 border border-[#EFE2DE]">
                 <i data-lucide="user-check" stroke-width="1.5" class="w-4 h-4"></i>
               </div>
-              <h4 class="text-sm font-semibold text-[#1C1917] group-hover:text-[#2C4237] transition">Tamu &amp; RSVP</h4>
+              <h4 class="text-sm font-semibold text-[#2C2A29] group-hover:text-[#3F5940] transition">Tamu &amp; RSVP</h4>
             </div>
-            <i data-lucide="chevron-right" stroke-width="1.5" class="w-4 h-4 text-[#78716C] group-hover:text-[#2C4237] shrink-0"></i>
+            <i data-lucide="chevron-right" stroke-width="1.5" class="w-4 h-4 text-[#5E5852] group-hover:text-[#3F5940] shrink-0"></i>
           </button>
         </div>
       </div>
 
       <!-- STEP 2 -->
       <div id="quickStep2Detail" class="hidden space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-[#EAE6DF]">
-          <button type="button" id="btnBackToQuickStep1" class="min-h-[44px] text-xs font-semibold text-[#2C4237] flex items-center gap-1.5 transition">
+        <div class="flex items-center justify-between pb-3 border-b border-[#EAE5DF]">
+          <button type="button" id="btnBackToQuickStep1" class="min-h-[44px] text-xs font-semibold text-[#3F5940] flex items-center gap-1.5 transition">
             <i data-lucide="arrow-left" stroke-width="1.5" class="w-4 h-4"></i>
             <span id="btnBackLabel">Kembali</span>
           </button>
           <div class="flex items-center gap-2">
-            <span id="step2HeaderBadge" class="text-xs font-semibold text-[#78716C]">Detail</span>
-            <button type="button" id="btnCloseQuickStep2" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-[#F3F1EC] hover:bg-[#EFECE6] text-[#57534E] transition">
+            <span id="step2HeaderBadge" class="text-xs font-semibold text-[#5E5852]">Detail</span>
+            <button type="button" id="btnCloseQuickStep2" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-[#F5F2ED] hover:bg-[#EFECE6] text-[#5E5852] transition">
               <i data-lucide="x" stroke-width="1.5" class="w-5 h-5"></i>
             </button>
           </div>
@@ -736,8 +835,8 @@
           <input type="hidden" id="editItemMode" value="edit" />
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label for="editModuleSelect" class="block text-xs font-semibold text-[#57534E] mb-1.5">Modul</label>
-              <select id="editModuleSelect" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-semibold text-[#1C1917]">
+              <label for="editModuleSelect" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Modul</label>
+              <select id="editModuleSelect" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold">
                 <option value="weddingTracker">Akad &amp; Resepsi</option>
                 <option value="preWedding">Pre-Wedding</option>
                 <option value="seserahan">Seserahan</option>
@@ -747,39 +846,39 @@
               </select>
             </div>
             <div id="wrapperEditItemSelect">
-              <label for="editItemSelect" class="block text-xs font-semibold text-[#57534E] mb-1.5">Pilih Item</label>
-              <select id="editItemSelect" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-semibold text-[#1C1917]"></select>
+              <label for="editItemSelect" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Pilih Item</label>
+              <select id="editItemSelect" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold"></select>
             </div>
             <div id="wrapperAddCategorySelect" class="hidden">
-              <label for="addCategorySelect" class="block text-xs font-semibold text-[#57534E] mb-1.5">Kategori</label>
-              <select id="addCategorySelect" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-semibold text-[#1C1917]"></select>
+              <label for="addCategorySelect" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Kategori</label>
+              <select id="addCategorySelect" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold"></select>
             </div>
           </div>
 
           <div id="editCustomNameWrapper">
-            <label for="editCustomNameInput" id="labelEditCustomName" class="block text-xs font-semibold text-[#57534E] mb-1.5">Nama Item</label>
-            <input id="editCustomNameInput" type="text" placeholder="Nama item / vendor..." class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-medium text-[#1C1917] placeholder-[#78716C]" />
+            <label for="editCustomNameInput" id="labelEditCustomName" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Nama Item</label>
+            <input id="editCustomNameInput" type="text" placeholder="Nama item / vendor..." class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-medium" />
           </div>
 
           <div id="editFinancialFields" class="grid grid-cols-2 gap-3">
             <div>
-              <label for="editEstimasiInput" id="labelEditEstimasi" class="block text-xs font-semibold text-[#57534E] mb-1.5">Estimasi (Rp)</label>
-              <input id="editEstimasiInput" type="text" inputmode="numeric" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-bold text-[#1C1917] font-tabular" />
+              <label for="editEstimasiInput" id="labelEditEstimasi" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Estimasi (Rp)</label>
+              <input id="editEstimasiInput" type="text" inputmode="numeric" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold font-tabular" />
             </div>
             <div>
-              <label for="editRealisasiInput" id="labelEditRealisasi" class="block text-xs font-semibold text-[#2C4237] mb-1.5">Realisasi (Rp)</label>
-              <input id="editRealisasiInput" type="text" inputmode="numeric" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-bold text-[#2C4237] font-tabular" />
+              <label for="editRealisasiInput" id="labelEditRealisasi" class="block text-xs font-semibold text-[#3F5940] mb-1.5">Realisasi (Rp)</label>
+              <input id="editRealisasiInput" type="text" inputmode="numeric" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold font-tabular" />
             </div>
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label for="editStatusSelect" class="block text-xs font-semibold text-[#57534E] mb-1.5">Status</label>
-              <select id="editStatusSelect" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-semibold text-[#1C1917]"></select>
+              <label for="editStatusSelect" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Status</label>
+              <select id="editStatusSelect" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold"></select>
             </div>
             <div>
-              <label for="editPicSelect" id="labelEditPic" class="block text-xs font-semibold text-[#57534E] mb-1.5">PIC</label>
-              <select id="editPicSelect" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-semibold text-[#1C1917]">
+              <label for="editPicSelect" id="labelEditPic" class="block text-xs font-semibold text-[#5E5852] mb-1.5">PIC</label>
+              <select id="editPicSelect" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold">
                 <option value="CPP &amp; CPW Bersama">CPP &amp; CPW Bersama</option>
                 <option value="CPP (Pengantin Pria)">CPP (Pengantin Pria)</option>
                 <option value="CPW (Pengantin Wanita)">CPW (Pengantin Wanita)</option>
@@ -792,18 +891,18 @@
                 <option value="Bridesmaid / Bestman">Bridesmaid / Bestman</option>
                 <option value="Lainnya">Lainnya</option>
               </select>
-              <input id="editPicInput" type="text" placeholder="Atau ketik nama PIC..." class="hidden w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-medium text-[#1C1917] mt-1.5" />
+              <input id="editPicInput" type="text" placeholder="Atau ketik nama PIC..." class="hidden w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-medium mt-1.5" />
             </div>
           </div>
 
           <div>
-            <label for="editNoteInput" class="block text-xs font-semibold text-[#57534E] mb-1.5">Catatan</label>
-            <input id="editNoteInput" type="text" placeholder="Catatan tambahan / link..." class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-medium text-[#1C1917] placeholder-[#78716C]" />
+            <label for="editNoteInput" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Catatan</label>
+            <input id="editNoteInput" type="text" placeholder="Catatan tambahan / link..." class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-medium" />
           </div>
 
           <p id="editItemError" class="hidden text-xs font-semibold text-[#991B1B] bg-[#FDF2F2] border border-[#F8D0D0] p-3 rounded-xl"></p>
 
-          <button type="submit" class="w-full min-h-[44px] py-3 rounded-full bg-[#2C4237] hover:bg-[#21332A] text-white font-semibold text-xs flex items-center justify-center transition active:scale-95">
+          <button type="submit" class="w-full min-h-[44px] py-3 rounded-full bg-[#3F5940] hover:bg-[#314732] text-white font-semibold text-xs flex items-center justify-center transition active:scale-95">
             Simpan Perubahan
           </button>
         </form>
@@ -811,48 +910,48 @@
         <!-- FORM DETAIL B: CICILAN & TARGET MAHAR -->
         <form id="formAddMahar" class="hidden space-y-3" novalidate>
           <input type="hidden" id="maharLogEditId" value="" />
-          <div id="maharFormBannerInfo" class="p-3 rounded-xl bg-[#FBF5EB] border border-[#EBD9BC] text-xs text-[#8A5A19] font-medium">
+          <div id="maharFormBannerInfo" class="p-3 rounded-xl bg-[#FBF5EB] border border-[#EBD9BC] text-xs text-[#7D5112] font-medium">
             Log Cicilan Mahar
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label for="maharKomponenSelect" class="block text-xs font-semibold text-[#57534E] mb-1.5">Instrumen</label>
-              <select id="maharKomponenSelect" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-semibold text-[#1C1917]">
+              <label for="maharKomponenSelect" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Instrumen</label>
+              <select id="maharKomponenSelect" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold">
                 <option value="Saham BSSR">Saham BSSR (Lot)</option>
                 <option value="Emas Hartadinata">Emas Hartadinata / Logam Mulia (Gram)</option>
                 <option value="Uang Tunai">Uang Tunai (Paket)</option>
               </select>
             </div>
             <div>
-              <label id="labelMaharTarget" for="maharTargetQtyInput" class="block text-xs font-semibold text-[#8A5A19] mb-1.5">Target Akumulasi (Lot)</label>
-              <input id="maharTargetQtyInput" type="number" step="any" min="0.01" inputmode="decimal" value="27" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-bold text-[#1C1917] font-tabular" />
+              <label id="labelMaharTarget" for="maharTargetQtyInput" class="block text-xs font-semibold text-[#7D5112] mb-1.5">Target Akumulasi (Lot)</label>
+              <input id="maharTargetQtyInput" type="number" step="any" min="0.01" inputmode="decimal" value="27" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold font-tabular" />
             </div>
           </div>
 
           <div id="maharQtyGrid" class="grid grid-cols-2 gap-3">
             <div>
-              <label id="labelMaharVolume" for="maharVolumeInput" class="block text-xs font-semibold text-[#57534E] mb-1.5">Jumlah (Lot)</label>
-              <input id="maharVolumeInput" type="number" step="1" min="1" inputmode="numeric" value="1" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-bold text-[#1C1917] font-tabular" />
+              <label id="labelMaharVolume" for="maharVolumeInput" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Jumlah (Lot)</label>
+              <input id="maharVolumeInput" type="number" step="1" min="1" inputmode="numeric" value="1" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold font-tabular" />
             </div>
             <div id="maharMultiplierWrap" class="hidden">
-              <label id="labelMaharMultiplier" for="maharMultiplierInput" class="block text-xs font-semibold text-[#57534E] mb-1.5">Jumlah Keping / Pengali</label>
-              <input id="maharMultiplierInput" type="number" step="1" min="1" inputmode="numeric" value="1" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-bold text-[#1C1917] font-tabular" />
+              <label id="labelMaharMultiplier" for="maharMultiplierInput" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Jumlah Keping / Pengali</label>
+              <input id="maharMultiplierInput" type="number" step="1" min="1" inputmode="numeric" value="1" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold font-tabular" />
             </div>
             <div id="maharPriceWrap" class="col-span-1">
-              <label id="labelMaharPrice" for="maharTotalRealisasiInput" class="block text-xs font-semibold text-[#57534E] mb-1.5">Harga Beli / Lembar (Rp)</label>
-              <input id="maharTotalRealisasiInput" type="text" inputmode="numeric" placeholder="Misal: 4.940" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-bold text-[#1C1917] font-tabular" />
+              <label id="labelMaharPrice" for="maharTotalRealisasiInput" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Harga Beli / Lembar (Rp)</label>
+              <input id="maharTotalRealisasiInput" type="text" inputmode="numeric" placeholder="Misal: 4.940" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold font-tabular" />
             </div>
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label for="maharDateInput" class="block text-xs font-semibold text-[#57534E] mb-1.5">Tanggal</label>
-              <input id="maharDateInput" type="date" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-bold text-[#1C1917] font-tabular" />
+              <label for="maharDateInput" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Tanggal</label>
+              <input id="maharDateInput" type="date" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold font-tabular" />
             </div>
             <div>
-              <label for="maharStatusSelect" class="block text-xs font-semibold text-[#57534E] mb-1.5">Status</label>
-              <select id="maharStatusSelect" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-semibold text-[#1C1917]">
+              <label for="maharStatusSelect" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Status</label>
+              <select id="maharStatusSelect" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold">
                 <option value="Terencana">Terencana</option>
                 <option value="Selesai">Selesai</option>
               </select>
@@ -861,20 +960,20 @@
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label for="maharAccountInput" class="block text-xs font-semibold text-[#57534E] mb-1.5">Sumber Dana</label>
-              <input id="maharAccountInput" type="text" value="RDN Indo Premier (IPOT)" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-medium text-[#1C1917]" />
+              <label for="maharAccountInput" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Sumber Dana</label>
+              <input id="maharAccountInput" type="text" value="RDN Indo Premier (IPOT)" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-medium" />
             </div>
             <div>
-              <label for="maharNoteInput" class="block text-xs font-semibold text-[#57534E] mb-1.5">Catatan</label>
-              <input id="maharNoteInput" type="text" placeholder="Cicil lot saham..." class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-medium text-[#1C1917] placeholder-[#78716C]" />
+              <label for="maharNoteInput" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Catatan</label>
+              <input id="maharNoteInput" type="text" placeholder="Cicil lot saham..." class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-medium" />
             </div>
           </div>
 
-          <p id="maharCalcPreview" class="text-xs font-semibold text-[#244233] bg-[#ECF3EF] border border-[#C6DDD0] p-3.5 rounded-2xl font-tabular">
+          <p id="maharCalcPreview" class="text-xs font-semibold text-[#2C432D] bg-[#EEF3EE] border border-[#C5D5C4] p-3.5 rounded-2xl font-tabular">
             Estimasi Realisasi: Rp 0
           </p>
 
-          <button type="submit" class="w-full min-h-[44px] py-3 rounded-full bg-[#2C4237] hover:bg-[#21332A] text-white font-semibold text-xs flex items-center justify-center transition active:scale-95">
+          <button type="submit" class="w-full min-h-[44px] py-3 rounded-full bg-[#3F5940] hover:bg-[#314732] text-white font-semibold text-xs flex items-center justify-center transition active:scale-95">
             Simpan Cicilan Mahar
           </button>
         </form>
@@ -884,15 +983,15 @@
           <input type="hidden" id="guestEditId" value="" />
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label for="guestSideSelect" class="block text-xs font-semibold text-[#57534E] mb-1.5">Alokasi</label>
-              <select id="guestSideSelect" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-semibold text-[#1C1917]">
+              <label for="guestSideSelect" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Alokasi</label>
+              <select id="guestSideSelect" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold">
                 <option value="CPP">Pihak CPP (Farhan)</option>
                 <option value="CPW">Pihak CPW (Indira)</option>
               </select>
             </div>
             <div>
-              <label for="guestCircleSelect" class="block text-xs font-semibold text-[#57534E] mb-1.5">Circle</label>
-              <select id="guestCircleSelect" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-semibold text-[#1C1917]">
+              <label for="guestCircleSelect" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Circle</label>
+              <select id="guestCircleSelect" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold">
                 <option value="Keluarga Besar">Keluarga Besar</option>
                 <option value="👑 Keluarga Inti">Keluarga Inti</option>
                 <option value="Rekan Kerja &amp; Kolega Kantor">Rekan Kerja &amp; Kolega Kantor</option>
@@ -909,38 +1008,38 @@
 
           <div class="grid grid-cols-3 gap-3">
             <div class="col-span-2">
-              <label for="guestNameInput" class="block text-xs font-semibold text-[#57534E] mb-1.5">Nama Tamu</label>
-              <input id="guestNameInput" type="text" placeholder="Bpk. Budi &amp; Ibu" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-medium text-[#1C1917] placeholder-[#78716C]" />
+              <label for="guestNameInput" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Nama Tamu</label>
+              <input id="guestNameInput" type="text" placeholder="Bpk. Budi &amp; Ibu" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-medium" />
             </div>
             <div>
-              <label for="guestPaxInput" class="block text-xs font-semibold text-[#57534E] mb-1.5">Pax</label>
-              <input id="guestPaxInput" type="number" min="1" max="20" value="2" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-bold text-[#1C1917] font-tabular" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label for="guestWaInput" class="block text-xs font-semibold text-[#57534E] mb-1.5">WhatsApp</label>
-              <input id="guestWaInput" type="tel" placeholder="08123456789" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-medium text-[#1C1917] placeholder-[#78716C]" />
-            </div>
-            <div>
-              <label for="guestIgInput" class="block text-xs font-semibold text-[#57534E] mb-1.5">Instagram</label>
-              <input id="guestIgInput" type="text" placeholder="@username" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-medium text-[#1C1917] placeholder-[#78716C]" />
+              <label for="guestPaxInput" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Pax</label>
+              <input id="guestPaxInput" type="number" min="1" max="20" value="2" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold font-tabular" />
             </div>
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label for="guestInviteStatus" class="block text-xs font-semibold text-[#57534E] mb-1.5">Undangan</label>
-              <select id="guestInviteStatus" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-semibold text-[#1C1917]">
+              <label for="guestWaInput" class="block text-xs font-semibold text-[#5E5852] mb-1.5">WhatsApp</label>
+              <input id="guestWaInput" type="tel" placeholder="08123456789" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-medium" />
+            </div>
+            <div>
+              <label for="guestIgInput" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Instagram</label>
+              <input id="guestIgInput" type="text" placeholder="@username" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-medium" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="guestInviteStatus" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Undangan</label>
+              <select id="guestInviteStatus" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold">
                 <option value="Draft">Draft</option>
                 <option value="Digital">Digital (WA/Web)</option>
                 <option value="Fisik">Fisik (Kartu VIP)</option>
               </select>
             </div>
             <div>
-              <label for="guestRsvpSelect" class="block text-xs font-semibold text-[#57534E] mb-1.5">RSVP</label>
-              <select id="guestRsvpSelect" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-semibold text-[#1C1917]">
+              <label for="guestRsvpSelect" class="block text-xs font-semibold text-[#5E5852] mb-1.5">RSVP</label>
+              <select id="guestRsvpSelect" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold">
                 <option value="Hadir">Hadir</option>
                 <option value="Ragu-ragu">Ragu-ragu</option>
                 <option value="Tidak Hadir">Tidak Hadir</option>
@@ -949,7 +1048,7 @@
             </div>
           </div>
 
-          <button type="submit" class="w-full min-h-[44px] py-3 rounded-full bg-[#2C4237] hover:bg-[#21332A] text-white font-semibold text-xs flex items-center justify-center transition active:scale-95">
+          <button type="submit" class="w-full min-h-[44px] py-3 rounded-full bg-[#3F5940] hover:bg-[#314732] text-white font-semibold text-xs flex items-center justify-center transition active:scale-95">
             Simpan Data Tamu
           </button>
         </form>
@@ -960,12 +1059,12 @@
 
   <!-- ==================== MODAL UBAH ALOKASI KUOTA TAMU ==================== -->
   <div id="editQuotaModal" class="hidden pointer-events-none fixed inset-0 z-50 items-end sm:items-center justify-center p-0 sm:p-4" style="display: none !important; pointer-events: none !important;">
-    <div class="bg-[#FFFFFF] border border-[#EAE6DF] w-full max-w-sm rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-8 sm:pb-6 animate-slide-up space-y-4" style="padding-bottom: max(2rem, env(safe-area-inset-bottom, 24px)); margin-bottom: env(safe-area-inset-bottom, 0px);">
+    <div class="bg-[#FFFFFF] border border-[#EAE5DF] w-full max-w-sm rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-8 sm:pb-6 animate-slide-up space-y-4" style="padding-bottom: max(2rem, env(safe-area-inset-bottom, 24px)); margin-bottom: env(safe-area-inset-bottom, 0px);">
       <div class="modal-drag-handle"></div>
 
       <div class="flex items-center justify-between">
-        <h3 class="font-editorial text-xl font-medium text-[#1C1917]">Alokasi Kuota Tamu</h3>
-        <button type="button" id="btnCloseQuotaModal" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-[#F3F1EC] hover:bg-[#EFECE6] text-[#57534E] transition">
+        <h3 class="font-editorial text-xl font-medium text-[#2C2A29]">Alokasi Kuota Tamu</h3>
+        <button type="button" id="btnCloseQuotaModal" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-[#F5F2ED] hover:bg-[#EFECE6] text-[#5E5852] transition">
           <i data-lucide="x" stroke-width="1.5" class="w-5 h-5"></i>
         </button>
       </div>
@@ -973,21 +1072,21 @@
       <form id="formEditQuota" class="space-y-3" novalidate>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="quotaInputCpp" class="block text-xs font-semibold text-[#57534E] mb-1.5">Kuota CPP</label>
-            <input id="quotaInputCpp" type="number" min="1" max="1000" step="5" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-bold text-[#1C1917] font-tabular" />
+            <label for="quotaInputCpp" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Kuota CPP</label>
+            <input id="quotaInputCpp" type="number" min="1" max="1000" step="5" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold font-tabular" />
           </div>
           <div>
-            <label for="quotaInputCpw" class="block text-xs font-semibold text-[#57534E] mb-1.5">Kuota CPW</label>
-            <input id="quotaInputCpw" type="number" min="1" max="1000" step="5" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-bold text-[#1C1917] font-tabular" />
+            <label for="quotaInputCpw" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Kuota CPW</label>
+            <input id="quotaInputCpw" type="number" min="1" max="1000" step="5" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold font-tabular" />
           </div>
         </div>
 
-        <div class="p-3 rounded-2xl bg-[#ECF3EF] border border-[#C6DDD0] flex items-center justify-between text-xs">
-          <span class="font-semibold text-[#244233]">Total Kuota</span>
-          <span id="previewTotalQuotaText" class="font-bold text-[#244233] font-tabular">400 Pax</span>
+        <div class="p-3 rounded-2xl bg-[#EEF3EE] border border-[#C5D5C4] flex items-center justify-between text-xs">
+          <span class="font-semibold text-[#2C432D]">Total Kuota</span>
+          <span id="previewTotalQuotaText" class="font-bold text-[#2C432D] font-tabular">500 Pax</span>
         </div>
 
-        <button type="submit" class="w-full min-h-[44px] py-3 rounded-full bg-[#2C4237] hover:bg-[#21332A] text-white font-semibold text-xs flex items-center justify-center transition active:scale-95">
+        <button type="submit" class="w-full min-h-[44px] py-3 rounded-full bg-[#3F5940] hover:bg-[#314732] text-white font-semibold text-xs flex items-center justify-center transition active:scale-95">
           Simpan Kuota
         </button>
       </form>
@@ -996,27 +1095,27 @@
 
   <!-- ==================== MODAL EDIT NAMA MEMPELAI ==================== -->
   <div id="coupleNameModal" class="hidden pointer-events-none fixed inset-0 z-50 items-end sm:items-center justify-center p-0 sm:p-4" style="display: none !important; pointer-events: none !important;">
-    <div class="bg-[#FFFFFF] border border-[#EAE6DF] w-full max-w-sm rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-8 sm:pb-6 animate-slide-up space-y-4" style="padding-bottom: max(2rem, env(safe-area-inset-bottom, 24px)); margin-bottom: env(safe-area-inset-bottom, 0px);">
+    <div class="bg-[#FFFFFF] border border-[#EAE5DF] w-full max-w-sm rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-8 sm:pb-6 animate-slide-up space-y-4" style="padding-bottom: max(2rem, env(safe-area-inset-bottom, 24px)); margin-bottom: env(safe-area-inset-bottom, 0px);">
       <div class="modal-drag-handle"></div>
 
       <div class="flex items-center justify-between">
-        <h3 class="font-editorial text-xl font-medium text-[#1C1917]">Nama Mempelai</h3>
-        <button type="button" id="btnCloseCoupleNameModal" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-[#F3F1EC] hover:bg-[#EFECE6] text-[#57534E] transition">
+        <h3 class="font-editorial text-xl font-medium text-[#2C2A29]">Nama Mempelai</h3>
+        <button type="button" id="btnCloseCoupleNameModal" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-[#F5F2ED] hover:bg-[#EFECE6] text-[#5E5852] transition">
           <i data-lucide="x" stroke-width="1.5" class="w-5 h-5"></i>
         </button>
       </div>
 
       <form id="formEditCoupleNames" class="space-y-3" novalidate>
         <div>
-          <label for="inpNameCpp" class="block text-xs font-semibold text-[#57534E] mb-1.5">Pengantin Pria (CPP)</label>
-          <input id="inpNameCpp" type="text" placeholder="FARHAN RAFIQI" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-semibold text-[#1C1917]" />
+          <label for="inpNameCpp" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Pengantin Pria (CPP)</label>
+          <input id="inpNameCpp" type="text" placeholder="FARHAN RAFIQI" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold" />
         </div>
         <div>
-          <label for="inpNameCpw" class="block text-xs font-semibold text-[#57534E] mb-1.5">Pengantin Wanita (CPW)</label>
-          <input id="inpNameCpw" type="text" placeholder="INDIRA GUSTI" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3F1EC] border border-[#EAE6DF] text-xs font-semibold text-[#1C1917]" />
+          <label for="inpNameCpw" class="block text-xs font-semibold text-[#5E5852] mb-1.5">Pengantin Wanita (CPW)</label>
+          <input id="inpNameCpw" type="text" placeholder="INDIRA GUSTI ARINI" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold" />
         </div>
 
-        <button type="submit" class="w-full min-h-[44px] py-3 rounded-full bg-[#2C4237] hover:bg-[#21332A] text-white font-semibold text-xs flex items-center justify-center transition active:scale-95">
+        <button type="submit" class="w-full min-h-[44px] py-3 rounded-full bg-[#3F5940] hover:bg-[#314732] text-white font-semibold text-xs flex items-center justify-center transition active:scale-95">
           Simpan Nama
         </button>
       </form>
@@ -1025,27 +1124,27 @@
 
   <!-- ==================== MODAL ROLE PIN SWITCHER ==================== -->
   <div id="roleModal" class="hidden pointer-events-none fixed inset-0 z-50 items-end sm:items-center justify-center p-0 sm:p-4" style="display: none !important; pointer-events: none !important;">
-    <div class="bg-[#FFFFFF] border border-[#EAE6DF] w-full max-w-sm rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-8 sm:pb-6 animate-slide-up space-y-4" style="padding-bottom: max(2rem, env(safe-area-inset-bottom, 24px)); margin-bottom: env(safe-area-inset-bottom, 0px);">
+    <div class="bg-[#FFFFFF] border border-[#EAE5DF] w-full max-w-sm rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-8 sm:pb-6 animate-slide-up space-y-4" style="padding-bottom: max(2rem, env(safe-area-inset-bottom, 24px)); margin-bottom: env(safe-area-inset-bottom, 0px);">
       <div class="modal-drag-handle"></div>
 
       <div class="flex items-center justify-between">
-        <h3 class="font-editorial text-xl font-medium text-[#1C1917]">Otorisasi Akses</h3>
-        <button type="button" id="btnCloseRoleModal" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-[#F3F1EC] hover:bg-[#EFECE6] text-[#57534E] transition">
+        <h3 class="font-editorial text-xl font-medium text-[#2C2A29]">Otorisasi Akses</h3>
+        <button type="button" id="btnCloseRoleModal" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-[#F5F2ED] hover:bg-[#EFECE6] text-[#5E5852] transition">
           <i data-lucide="x" stroke-width="1.5" class="w-5 h-5"></i>
         </button>
       </div>
 
       <div class="space-y-3 pt-1">
-        <button type="button" id="btnActivateCommittee" class="min-h-[44px] w-full p-3.5 rounded-2xl bg-[#FBF5EB] hover:bg-[#F5EAD6] border border-[#EBD9BC] transition flex items-center justify-between text-left">
-          <p class="text-xs font-semibold text-[#8A5A19]">Aktifkan Mode Panitia</p>
-          <i data-lucide="chevron-right" stroke-width="1.5" class="w-4 h-4 text-[#8A5A19]"></i>
+        <button type="button" id="btnActivateCommittee" class="min-h-[44px] w-full p-3.5 rounded-2xl bg-[#FAF2F0] hover:bg-[#F4E6E2] border border-[#EFE2DE] transition flex items-center justify-between text-left">
+          <p class="text-xs font-semibold text-[#7D5112]">Aktifkan Mode Panitia</p>
+          <i data-lucide="chevron-right" stroke-width="1.5" class="w-4 h-4 text-[#7D5112]"></i>
         </button>
 
-        <div class="p-3.5 rounded-2xl bg-[#ECF3EF] border border-[#C6DDD0] space-y-2.5">
-          <p class="text-xs font-semibold text-[#244233]">Otorisasi Mempelai</p>
+        <div class="p-3.5 rounded-2xl bg-[#EEF3EE] border border-[#D4E0D4] space-y-2.5">
+          <p class="text-xs font-semibold text-[#2C432D]">Otorisasi Mempelai</p>
           <div class="flex gap-2">
-            <input id="pinUnlockInput" type="password" inputmode="numeric" placeholder="Masukkan PIN" class="flex-1 min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#C6DDD0] text-xs font-bold text-[#1C1917] placeholder-[#78716C] font-tabular" />
-            <button type="button" id="btnUnlockCouple" class="min-h-[44px] px-4 py-2 rounded-full bg-[#2C4237] hover:bg-[#21332A] text-white font-semibold text-xs flex items-center justify-center transition active:scale-95">
+            <input id="pinUnlockInput" type="password" inputmode="numeric" placeholder="Masukkan PIN" class="flex-1 min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold font-tabular" />
+            <button type="button" id="btnUnlockCouple" class="min-h-[44px] px-4 py-2 rounded-full bg-[#3F5940] hover:bg-[#314732] text-white font-semibold text-xs flex items-center justify-center transition active:scale-95">
               Buka
             </button>
           </div>
@@ -1058,7 +1157,7 @@
   <!-- Toast Notification Container -->
   <div id="toastBox" class="fixed top-16 right-4 left-4 sm:left-auto sm:w-80 z-50 pointer-events-none space-y-2"></div>
 
-  <script src="./sheetApi.js?v=3.0-editorial"></script>
-  <script src="./app.js?v=3.0-editorial"></script>
+  <script src="./sheetApi.js?v=3.1-botanical"></script>
+  <script src="./app.js?v=3.1-botanical"></script>
 </body>
 </html>
